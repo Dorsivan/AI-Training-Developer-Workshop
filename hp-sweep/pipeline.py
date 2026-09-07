@@ -10,6 +10,9 @@ SKLEARN_PACKAGES = [
     "pandas==2.2.3",
     "scikit-learn==1.5.2",
 ]
+MLFLOW_PACKAGES = [
+    "mlflow[kubernetes]",
+]
 
 
 # ── Step 1: Data Preparation ──────────────────────────────────────────────────
@@ -67,7 +70,7 @@ def generate_trials(
     import random
     import sys
 
-    # ── Validate the search space ────────────────────────────────────────
+    # Validate the search space
     search_space = json.loads(search_space_json)
     required = {"n_estimators", "max_depth", "min_samples_split"}
     if not isinstance(search_space, dict) or set(search_space) != required:
@@ -85,7 +88,7 @@ def generate_trials(
             raise ValueError(f"{name} contains duplicate candidates")
         values.append(candidates)
 
-    # ── Select which trial indices to run ────────────────────────────────
+    # Select which trial indices to run
     total = math.prod(len(v) for v in values)
     output_cap = 512
     if strategy == "grid":
@@ -103,7 +106,7 @@ def generate_trials(
     else:
         raise ValueError("strategy must be 'grid' or 'random'")
 
-    # ── Convert flat indices back into hyperparameter dicts ──────────────
+    # Convert flat indices back into hyperparameter dicts
     # Each index maps to a unique combination via repeated divmod across
     # the candidate lists (like converting a number to mixed-radix digits).
     selected = []
@@ -126,12 +129,14 @@ def generate_trials(
 # without touching the held-out test set.
 @dsl.component(
     base_image=PYTHON_IMAGE,
-    packages_to_install=SKLEARN_PACKAGES,
+    packages_to_install=SKLEARN_PACKAGES + MLFLOW_PACKAGES,
 )
 def train_trial(
     dataset: dsl.Input[dsl.Dataset],
     trial: Dict,
     seed: int,
+    mlflow_tracking_uri: str = "",
+    mlflow_experiment_name: str = "hp-sweep",
 ) -> str:
     """Trains one trial and returns a compact JSON result parameter."""
     import hashlib
@@ -186,6 +191,24 @@ def train_trial(
         "parameters": parameters,
         "seed": seed,
     }
+
+    if mlflow_tracking_uri:
+        import os
+
+        import mlflow
+
+        os.environ.setdefault(
+            "MLFLOW_WORKSPACE",
+            open("/var/run/secrets/kubernetes.io/serviceaccount/namespace").read().strip(),
+        )
+        mlflow.set_tracking_uri(mlflow_tracking_uri)
+        experiment = mlflow.set_experiment(mlflow_experiment_name)
+        with mlflow.start_run(run_name=f"trial-{trial_id}", experiment_id=experiment.experiment_id):
+            mlflow.log_params(parameters)
+            mlflow.log_param("seed", seed)
+            mlflow.log_metric("accuracy", metric_value)
+            mlflow.set_tag("run_type", "trial")
+            mlflow.set_tag("trial_id", trial_id)
 
     result_json = json.dumps(result, sort_keys=True)
     print(result_json)
@@ -245,13 +268,15 @@ def select_best(
 # Outputs the serialized model artifact and a JSON report.
 @dsl.component(
     base_image=PYTHON_IMAGE,
-    packages_to_install=SKLEARN_PACKAGES,
+    packages_to_install=SKLEARN_PACKAGES + MLFLOW_PACKAGES,
 )
 def train_final_model(
     dataset: dsl.Input[dsl.Dataset],
     test_dataset: dsl.Input[dsl.Dataset],
     best_result_json: str,
     seed: int,
+    mlflow_tracking_uri: str,
+    mlflow_experiment_name: str,
     model: dsl.Output[dsl.Model],
     report: dsl.Output[dsl.Artifact],
 ) -> float:
@@ -307,6 +332,27 @@ def train_final_model(
     model.metadata["hyperparameters"] = parameters
     report.metadata["test_accuracy"] = test_accuracy
 
+    if mlflow_tracking_uri:
+        import os
+
+        import mlflow
+        import mlflow.sklearn
+
+        os.environ.setdefault(
+            "MLFLOW_WORKSPACE",
+            open("/var/run/secrets/kubernetes.io/serviceaccount/namespace").read().strip(),
+        )
+        mlflow.set_tracking_uri(mlflow_tracking_uri)
+        experiment = mlflow.set_experiment(mlflow_experiment_name)
+        with mlflow.start_run(run_name="final-model", experiment_id=experiment.experiment_id):
+            mlflow.log_params(parameters)
+            mlflow.log_param("seed", seed)
+            mlflow.log_metric("test_accuracy", test_accuracy)
+            mlflow.log_metric("sweep_trial_count", best_result.get("completed_trial_count", 0))
+            mlflow.sklearn.log_model(final_model, artifact_path="model")
+            mlflow.log_artifact(report.path, artifact_path="report")
+            mlflow.set_tag("run_type", "final")
+
     print(json.dumps(final_report, indent=2, sort_keys=True))
     return test_accuracy
 
@@ -333,6 +379,8 @@ def hyperparameter_sweep_pipeline(
     max_trials: int = 12,
     direction: str = "maximize",
     seed: int = 42,
+    mlflow_tracking_uri: str = "",
+    mlflow_experiment_name: str = "hp-sweep",
 ):
     # 1. Prepare development + test splits
     dataset_task = create_dataset(seed=seed)
@@ -355,6 +403,8 @@ def hyperparameter_sweep_pipeline(
             dataset=dataset_task.outputs["development"],
             trial=trial,
             seed=seed,
+            mlflow_tracking_uri=mlflow_tracking_uri,
+            mlflow_experiment_name=mlflow_experiment_name,
         )
         trial_task.set_cpu_request("1")
         trial_task.set_memory_request("1Gi")
@@ -372,9 +422,14 @@ def hyperparameter_sweep_pipeline(
         test_dataset=dataset_task.outputs["test"],
         best_result_json=best_task.output,
         seed=seed,
+        mlflow_tracking_uri=mlflow_tracking_uri,
+        mlflow_experiment_name=mlflow_experiment_name,
     )
     final_task.set_cpu_request("2")
     final_task.set_memory_request("2Gi")
+
+    for task in [trial_task, final_task]:
+        task.set_env_variable("MLFLOW_TRACKING_AUTH", "kubernetes-namespaced")
 
 
 # ── CLI entrypoint ────────────────────────────────────────────────────────────

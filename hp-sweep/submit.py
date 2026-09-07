@@ -1,4 +1,5 @@
 import json
+import os
 
 from client_config import make_client
 
@@ -18,6 +19,11 @@ run = client.create_run_from_pipeline_package(
         "max_trials": 8,
         "direction": "maximize",
         "seed": 42,
+        "mlflow_tracking_uri": os.environ.get(
+            "MLFLOW_TRACKING_URI",
+            "https://mlflow.redhat-ods-applications.svc:8443/mlflow",
+        ),
+        "mlflow_experiment_name": "hp-sweep",
     },
     experiment_name="hyperparameter-sweeps",
     run_name="random-forest-random-sweep",
