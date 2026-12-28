@@ -14,6 +14,9 @@ infrastructure/
   vault/                  HashiCorp Vault deployment manifests
   nfs-server/             NFS Ganesha server for shared storage
   lb-test/                LoadBalancer smoke-test pod + service
+inference/
+  pd-disaggregation/      llm-d prefill/decode disaggregation vs aggregated ITL demo
+grafana/                  Grafana (reads thanos-querier) + vLLM dashboard
 docs/                     Reference documentation (PDFs, etc.)
 requirements.txt          Python dependencies for pipeline compilation
 ```
@@ -190,8 +193,8 @@ oc apply -f infrastructure/kueue/05-kyverno-priority-class-policy.yaml
 | **ResourceFlavor** (`default-flavor`) | CPU/memory workloads — any node |
 | **ResourceFlavor** (`gpu-flavor`) | GPU workloads — node affinity via `nvidia.com/gpu.present: "true"` |
 | **WorkloadPriorityClass** | Three Kueue tiers: `pipeline-low-priority` (100), `pipeline-default-priority` (1000), `pipeline-high-priority` (10000) |
-| **ClusterQueue** | Enforces resource quotas (8 CPU / 16 Gi / 2 GPU) with `withinClusterQueue: LowerPriority` preemption |
-| **LocalQueue** | Namespaced queue that feeds into the ClusterQueue |
+| **ClusterQueue** | `team-a` (2 GPU) and `team-b` (1 GPU) in `gpu-cohort` sharing the 3× L40S; 16 CPU / 64 Gi each; idle GPUs borrowable, reclaimed via preemption |
+| **LocalQueue** | `team-a-local-queue` / `team-b-local-queue` in `first-ai-project` / `second-ai-project` (namespaces created with `kueue.openshift.io/managed=true`) |
 | **PriorityClass** | Three Kubernetes scheduler tiers matching the Kueue tiers above |
 | **Kyverno ClusterPolicy** | Mutates pods to copy the `kueue.x-k8s.io/priority-class` label into `spec.priorityClassName` |
 

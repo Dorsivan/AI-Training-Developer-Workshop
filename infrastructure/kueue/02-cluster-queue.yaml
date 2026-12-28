@@ -1,3 +1,11 @@
+# Cluster has 3x NVIDIA L40S (1 GPU per node) -> 3 GPUs total in gpu-cohort.
+#   team-a: 2 guaranteed GPUs, may borrow 1 (up to all 3)
+#   team-b: 1 guaranteed GPU,  may borrow 2 (up to all 3)
+# Idle GPUs can be borrowed across the cohort (over-quota mode); the owning
+# team reclaims them via preemption (reclaimWithinCohort: Any).
+#
+# CPU/memory are accounted on default-flavor (any node); GPUs on gpu-flavor,
+# which pins GPU workloads to the L40S nodes (nvidia.com/gpu.present=true).
 apiVersion: kueue.x-k8s.io/v1beta2
 kind: ClusterQueue
 metadata:
@@ -11,7 +19,7 @@ spec:
       policy: LowerPriority
   namespaceSelector: {}
   resourceGroups:
-    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+    - coveredResources: ["cpu", "memory"]
       flavors:
         - name: default-flavor
           resources:
@@ -19,10 +27,13 @@ spec:
               nominalQuota: 16
             - name: "memory"
               nominalQuota: "64Gi"
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: gpu-flavor
+          resources:
             - name: "nvidia.com/gpu"
-              nominalQuota: 1
+              nominalQuota: 2
               borrowingLimit: 1
-              lendingLimit: 1
 ---
 apiVersion: kueue.x-k8s.io/v1beta2
 kind: ClusterQueue
@@ -37,7 +48,7 @@ spec:
       policy: LowerPriority
   namespaceSelector: {}
   resourceGroups:
-    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+    - coveredResources: ["cpu", "memory"]
       flavors:
         - name: default-flavor
           resources:
@@ -45,7 +56,10 @@ spec:
               nominalQuota: 16
             - name: "memory"
               nominalQuota: "64Gi"
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: gpu-flavor
+          resources:
             - name: "nvidia.com/gpu"
               nominalQuota: 1
-              borrowingLimit: 1
-              lendingLimit: 1
+              borrowingLimit: 2

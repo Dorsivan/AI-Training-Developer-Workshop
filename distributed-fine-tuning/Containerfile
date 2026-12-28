@@ -1,0 +1,10 @@
+ARG BASE
+FROM ${BASE}
+USER 0
+COPY requirements.txt /opt/l40s/requirements.txt
+RUN python -c 'import torch; print("torch==" + torch.__version__)' > /tmp/torch-pin.txt && \
+    python -m pip install --no-cache-dir -c /tmp/torch-pin.txt -r /opt/l40s/requirements.txt && \
+    python -c 'import torch, peft; from transformers import Qwen2ForCausalLM; print(torch.__version__)'
+COPY examples.py train.py /opt/l40s/
+ENV HF_HOME=/tmp/hf HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+USER 1001

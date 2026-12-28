@@ -24,12 +24,10 @@ import kfp
 
 TEAMS = {
     "team-a": {
-        "endpoint": "https://ds-pipeline-dspa-first-ai-project.apps.ocp.local",
         "namespace": "first-ai-project",
         "pipeline_yaml": "kueue_demo_pipeline.yaml",
     },
     "team-b": {
-        "endpoint": "https://ds-pipeline-dspa-second-ai-project.apps.ocp.local",
         "namespace": "second-ai-project",
         "pipeline_yaml": "kueue_demo_pipeline_team_b.yaml",
     },
@@ -45,9 +43,15 @@ def main():
     cfg = TEAMS[team]
     yaml_path = pathlib.Path(__file__).with_name(cfg["pipeline_yaml"])
 
+    # Resolve the pipeline server route from the cluster instead of hardcoding
+    # the apps domain.
+    route_host = subprocess.check_output([
+        "oc", "get", "route", "ds-pipeline-dspa", "-n", cfg["namespace"],
+        "-o", "jsonpath={.spec.host}",
+    ]).decode().strip()
     token = subprocess.check_output(["oc", "whoami", "-t"]).decode().strip()
     client = kfp.Client(
-        host=cfg["endpoint"], existing_token=token, namespace=cfg["namespace"],
+        host=f"https://{route_host}", existing_token=token, namespace=cfg["namespace"],
     )
     run = client.create_run_from_pipeline_package(
         str(yaml_path),

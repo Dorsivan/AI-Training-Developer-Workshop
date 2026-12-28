@@ -62,16 +62,17 @@ oc rollout restart deploy -n openshift-kueue-operator kueue-controller-manager
 
 ### 3. Kueue Queues (ClusterQueues + LocalQueues)
 
-The demo expects two ClusterQueues in a shared cohort with borrowing and preemption enabled:
+The demo expects two ClusterQueues in a shared cohort with borrowing and preemption enabled. The cluster has 3× NVIDIA L40S (1 GPU per node), and the quotas split them 2 + 1. Apply them with `oc apply -f infrastructure/kueue/` (this also creates both namespaces, already labeled). The 3-GPU total assumes nothing outside Kueue (e.g. a KServe deployment) is holding GPUs:
 
 | Resource | team-a | team-b |
 |---|---|---|
 | ClusterQueue | `team-a-cluster-queue` | `team-b-cluster-queue` |
 | LocalQueue | `team-a-local-queue` (in `first-ai-project`) | `team-b-local-queue` (in `second-ai-project`) |
 | Cohort | `gpu-cohort` | `gpu-cohort` |
-| nominalQuota (GPU) | 1 | 1 |
-| borrowingLimit (GPU) | 1 | 1 |
-| lendingLimit (GPU) | 1 | 1 |
+| GPU flavor | `gpu-flavor` (L40S nodes) | `gpu-flavor` (L40S nodes) |
+| nominalQuota (GPU) | 2 | 1 |
+| borrowingLimit (GPU) | 1 | 2 |
+| lendingLimit (GPU) | unset (all lendable) | unset (all lendable) |
 | preemption.reclaimWithinCohort | Any | Any |
 
 ### 4. RBAC for the KFP Service Account
@@ -153,7 +154,8 @@ KUEUE_LOCAL_QUEUE=team-b-local-queue python kueue_trainjob_pipeline.py
 ### Submit
 
 ```bash
-# Submit 2 team-a runs (uses 1 own + 1 borrowed GPU)
+# Submit 3 team-a runs (uses 2 own + 1 borrowed GPU)
+python submit.py team-a --trainjob
 python submit.py team-a --trainjob
 python submit.py team-a --trainjob
 
@@ -164,12 +166,12 @@ python submit.py team-b --trainjob
 
 ### What to Expect
 
-1. Both team-a TrainJobs get admitted (1 on own quota, 1 borrowing from team-b)
+1. All 3 team-a TrainJobs get admitted (2 on own quota, 1 borrowing team-b's GPU)
 2. Team-b's TrainJob triggers `reclaimWithinCohort` preemption
 3. Kueue suspends team-a's borrowed TrainJob — the KFP workflow stays Running
-4. Team-a #1 and team-b run in parallel (2 GPUs)
-5. When team-a #1 completes, Kueue re-admits team-a #2
-6. All 3 KFP pipelines complete successfully
+4. Team-a #1, #2 and team-b run in parallel (3 GPUs)
+5. When a team-a run completes, Kueue re-admits the suspended team-a run
+6. All 4 KFP pipelines complete successfully
 
 ### Monitoring
 
