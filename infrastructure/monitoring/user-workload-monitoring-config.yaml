@@ -1,0 +1,44 @@
+# Collects metrics from user namespaces (vLLM engines, llm-d scheduler, ...).
+# KServe already creates PodMonitors/ServiceMonitors for every
+# LLMInferenceService, but nothing scrapes them until user workload monitoring
+# is on. Cluster-admin, once per cluster:
+#
+#   1. Turn it on in the cluster monitoring config (merge, don't overwrite):
+#        oc get cm cluster-monitoring-config -n openshift-monitoring -o yaml
+#        # add `enableUserWorkload: true` at the top level of data.config.yaml
+#   2. oc apply -f infrastructure/monitoring/user-workload-monitoring-config.yaml
+#   3. oc get pods -n openshift-user-workload-monitoring   # prometheus-user-workload-0/1 Running
+#
+# Query in the console under Observe -> Metrics, or through thanos-querier.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-workload-monitoring-config
+  namespace: openshift-user-workload-monitoring
+data:
+  config.yaml: |
+    prometheusOperator:
+      nodeSelector:
+        node-role.kubernetes.io/infra: ""
+      tolerations:
+        - key: node-role.kubernetes.io/infra
+          operator: Exists
+          effect: NoSchedule
+    prometheus:
+      retention: 7d
+      # Default is 30s; vLLM histograms are more useful at a finer grain when a
+      # benchmark point only lasts a minute or two.
+      scrapeInterval: 15s
+      nodeSelector:
+        node-role.kubernetes.io/infra: ""
+      tolerations:
+        - key: node-role.kubernetes.io/infra
+          operator: Exists
+          effect: NoSchedule
+    thanosRuler:
+      nodeSelector:
+        node-role.kubernetes.io/infra: ""
+      tolerations:
+        - key: node-role.kubernetes.io/infra
+          operator: Exists
+          effect: NoSchedule

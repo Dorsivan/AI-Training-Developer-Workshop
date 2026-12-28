@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pd-demo
+  labels:
+    # Show the namespace as a project in the OpenShift AI dashboard.
+    opendatahub.io/dashboard: "true"

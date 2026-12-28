@@ -1,0 +1,22 @@
+# Inference gateway that LLMInferenceService routes attach to by default
+# (openshift-ingress/openshift-ai-inference). Cluster-admin, once per cluster.
+# Skip it if `oc get gateway -n openshift-ingress openshift-ai-inference` exists.
+#
+# Demo setup: plain HTTP, reachable only inside the cluster (ClusterIP service,
+# no LoadBalancer IP). The benchmark Job runs in-cluster, so that is enough.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: openshift-ai-inference
+  namespace: openshift-ingress
+  annotations:
+    networking.istio.io/service-type: ClusterIP
+spec:
+  gatewayClassName: data-science-gateway-class
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: All

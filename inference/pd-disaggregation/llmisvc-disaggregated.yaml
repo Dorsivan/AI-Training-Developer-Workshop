@@ -1,0 +1,75 @@
+# Disaggregated prefill/decode: 1 prefill pod + 1 decode pod, 1 L40S each.
+#
+# Setting spec.prefill is what turns on disaggregation. The KServe controller
+# then, on its own:
+#   - starts vLLM with the NIXL KV connector (prefill = producer, decode = consumer)
+#   - adds the llm-d routing sidecar to the decode pod
+#   - gives the scheduler (EPP) a prefill/decode config
+# Request path: gateway -> EPP picks a decode pod -> its sidecar sends the
+# prompt to the prefill pod -> the prefill pod computes the KV cache -> the
+# decode pod pulls the KV cache over NIXL and streams the tokens.
+#
+# No RDMA here: NIXL/UCX falls back to TCP. That adds the KV transfer time
+# (~3000 tokens x 56 KiB = ~170 MB per request) to TTFT. It does not slow down
+# the time between tokens, because the decode GPU never runs prefill.
+#
+# Uses the same 2 GPUs and the same vLLM flags as llmisvc-aggregated.yaml.
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: qwen-disaggregated
+  namespace: pd-demo
+  annotations:
+    # Demo only: skip token auth so the benchmark Job can call the endpoint
+    # without a bearer token. Remove for anything real.
+    security.opendatahub.io/enable-auth: "false"
+spec:
+  model:
+    # Weights were downloaded once to the shared NFS PVC by 01-model-pvc.yaml
+    # (Qwen2.5-7B-Instruct: ungated; GQA with 4 KV heads keeps the KV cache at
+    # ~56 KiB/token in BF16, which matters when it has to cross plain TCP).
+    uri: pvc://model-weights/Qwen2.5-7B-Instruct
+    name: Qwen/Qwen2.5-7B-Instruct
+  router:
+    gateway: {}
+    route: {}
+    scheduler: {}
+
+  # ── Decode pool (spec.replicas / spec.template) ────────────────────────
+  replicas: 1
+  template:
+    containers:
+      - name: main
+        env:
+          - name: VLLM_ADDITIONAL_ARGS
+            value: "--max-model-len=8192 --max-num-batched-tokens=4096 --gpu-memory-utilization=0.90"
+        resources:
+          requests:
+            cpu: "4"
+            memory: 32Gi
+            nvidia.com/gpu: "1"
+          limits:
+            # Without GPUDirect RDMA, UCX copies the KV cache through host
+            # memory, so leave CPU and memory headroom on both pods.
+            cpu: "8"
+            memory: 48Gi
+            nvidia.com/gpu: "1"
+
+  # ── Prefill pool ───────────────────────────────────────────────────────
+  prefill:
+    replicas: 1
+    template:
+      containers:
+        - name: main
+          env:
+            - name: VLLM_ADDITIONAL_ARGS
+              value: "--max-model-len=8192 --max-num-batched-tokens=4096 --gpu-memory-utilization=0.90"
+          resources:
+            requests:
+              cpu: "4"
+              memory: 32Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "8"
+              memory: 48Gi
+              nvidia.com/gpu: "1"

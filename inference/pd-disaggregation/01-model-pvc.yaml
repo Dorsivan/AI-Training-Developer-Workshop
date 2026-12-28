@@ -1,0 +1,56 @@
+# Download the model ONCE to a shared NFS volume. Both LLMInferenceServices
+# mount it read-only (model.uri: pvc://...), so deploying, deleting and
+# redeploying never downloads ~15 GB from Hugging Face again.
+#
+#   oc apply -f 01-model-pvc.yaml
+#   oc wait job/download-qwen -n pd-demo --for=condition=Complete --timeout=30m
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: model-weights
+  namespace: pd-demo
+spec:
+  # RWX so the 2 vLLM pods on different GPU nodes can mount it at the same time.
+  accessModes: [ReadWriteMany]
+  storageClassName: nfs
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: download-qwen
+  namespace: pd-demo
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: download
+          # KServe's own storage initializer (the image RHOAI 3.6 uses), so the
+          # files land in the same layout KServe would create for hf:// URIs.
+          image: registry.redhat.io/rhoai/odh-kserve-storage-initializer-rhel9@sha256:6439e5472112449c16c75f655df5b053ea8fe5752421623352f12a9eed5cd0ef
+          args:
+            - hf://Qwen/Qwen2.5-7B-Instruct
+            - /mnt/models/Qwen2.5-7B-Instruct
+          env:
+            - name: HOME
+              value: /tmp
+            - name: HF_HOME
+              value: /tmp/huggingface
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 8Gi
+          volumeMounts:
+            - name: models
+              mountPath: /mnt/models
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: model-weights
