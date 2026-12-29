@@ -1,0 +1,149 @@
+# Load generator. Don't apply this file directly: run-benchmark.sh fills in the
+# __PLACEHOLDERS__ and creates one Job per LLMInferenceService.
+#
+# Sends a fixed Poisson arrival rate of long-prompt / medium-output requests
+# through the gateway (same path a real client uses), one run per rate, and
+# prints TTFT / TPOT / ITL percentiles. Needs no GPU: it only uses the
+# `vllm bench serve` CLI that ships in the vLLM image.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bench-__NAME__
+  labels:
+    app: pd-demo-benchmark
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app: pd-demo-benchmark
+    spec:
+      restartPolicy: Never
+      # Keep the load generator off the GPU nodes so it doesn't steal CPU from
+      # the vLLM engines and skew the latencies it is measuring.
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.present
+                    operator: DoesNotExist
+      containers:
+        - name: bench
+          # The same vLLM build RHOAI serves with; only its `vllm bench` CLI is used.
+          image: registry.redhat.io/rhaii/vllm-cuda-rhel9@sha256:dd52343af134f3cd55b95c699e4ce8a7fe3cdf5ceb7d4117259c8aa34603e35d
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              echo "Target: ${TARGET_URL}  label: ${LABEL}"
+              echo "Input lengths: ${INPUT_LENS}  rates: ${RATES}  prompts/point: ${NUM_PROMPTS}"
+              for INPUT_LEN in ${INPUT_LENS}; do
+                for RATE in ${RATES}; do
+                  OUT="/results/${LABEL}-in${INPUT_LEN}-rate${RATE}.json"
+                  echo
+                  echo "######## ${LABEL}: input=${INPUT_LEN} tokens @ ${RATE} req/s ########"
+                  # A different seed per point, derived only from SEED_BASE,
+                  # INPUT_LEN and RATE: both deployments get the exact same
+                  # prompts at the exact same times, but no prompt repeats
+                  # across points. Repeated prompts would hit vLLM's prefix
+                  # cache, skip the prefill, and hide the very interference
+                  # being measured.
+                  START=$(date +%s)
+                  SEED=$(python3 -c "print(${SEED_BASE} * 100000 + ${INPUT_LEN} * 10 + round(float('${RATE}') * 4))")
+                  if ! vllm bench serve \
+                    --backend openai \
+                    --base-url "${TARGET_URL}" \
+                    --endpoint /v1/completions \
+                    --insecure \
+                    --model "${MODEL}" \
+                    --tokenizer "${TOKENIZER_PATH}" \
+                    --dataset-name random \
+                    --random-input-len "${INPUT_LEN}" \
+                    --random-output-len "${OUTPUT_LEN}" \
+                    --ignore-eos \
+                    --request-rate "${RATE}" \
+                    --num-prompts "${NUM_PROMPTS}" \
+                    --seed "${SEED}" \
+                    --percentile-metrics ttft,tpot,itl,e2el \
+                    --metric-percentiles 50,90,99 \
+                    --label "${LABEL}" \
+                    --save-result \
+                    --result-dir /results \
+                    --result-filename "$(basename "${OUT}")"; then
+                    echo "!! run failed for input=${INPUT_LEN} rate=${RATE}, continuing"
+                    continue
+                  fi
+                  # One summary line per point; compare.py reads these from the
+                  # log (the full result files die with the pod).
+                  python3 - "${OUT}" "${INPUT_LEN}" "${OUTPUT_LEN}" "${START}" "$(date +%s)" <<'PY'
+              import json, sys
+              r = json.load(open(sys.argv[1]))
+              keys = ["label", "request_rate", "completed", "failed",
+                      "request_throughput", "output_throughput",
+                      "median_ttft_ms", "p90_ttft_ms", "p99_ttft_ms",
+                      "mean_tpot_ms", "p99_tpot_ms",
+                      "mean_itl_ms", "median_itl_ms", "p90_itl_ms", "p99_itl_ms"]
+              s = {k: r.get(k) for k in keys}
+              s["input_len"] = int(sys.argv[2])
+              s["output_len"] = int(sys.argv[3])
+              # Wall-clock window of this point (unix seconds), for looking it
+              # up in Prometheus / Grafana afterwards.
+              s["start"], s["end"] = int(sys.argv[4]), int(sys.argv[5])
+              print("\nRESULT_JSON " + json.dumps(s), flush=True)
+              PY
+                done
+              done
+              echo "ALL_DONE"
+          env:
+            - name: TARGET_URL
+              value: "__TARGET_URL__"
+            - name: LABEL
+              value: "__NAME__"
+            - name: RATES
+              value: "__RATES__"
+            # Change it (run-benchmark.sh SEED_BASE=...) to re-run against pods
+            # that are still up: their prefix cache holds the previous prompts.
+            - name: SEED_BASE
+              value: "__SEED_BASE__"
+            # Served model name (what the API expects in "model").
+            - name: MODEL
+              value: Qwen/Qwen2.5-7B-Instruct
+            # Tokenizer read from the shared model PVC: no Hugging Face access needed.
+            - name: TOKENIZER_PATH
+              value: /mnt/models/Qwen2.5-7B-Instruct
+            # Prompt length is the main knob: the longer the prompt, the longer
+            # each prefill stalls the decodes batched with it (aggregated), and
+            # the more KV cache has to cross TCP (disaggregated).
+            - name: INPUT_LENS
+              value: "__INPUT_LENS__"
+            - name: OUTPUT_LEN
+              value: "256"
+            - name: NUM_PROMPTS
+              value: "__NUM_PROMPTS__"
+            # OpenShift runs with an arbitrary UID; keep caches in writable paths.
+            - name: HOME
+              value: /tmp
+            - name: HF_HOME
+              value: /tmp/huggingface
+          resources:
+            requests:
+              cpu: "2"
+              memory: 4Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+          volumeMounts:
+            - name: results
+              mountPath: /results
+            - name: models
+              mountPath: /mnt/models
+              readOnly: true
+      volumes:
+        - name: results
+          emptyDir: {}
+        - name: models
+          persistentVolumeClaim:
+            claimName: model-weights
+            readOnly: true

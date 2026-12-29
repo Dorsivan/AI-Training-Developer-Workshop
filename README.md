@@ -1,7 +1,7 @@
 # OpenShift AI Pipelines Example
 
 Example ML pipelines for **Red Hat OpenShift AI** (RHOAI 3.4+), with Kueue
-scheduling, Vault secret retrieval, and data-quality validation.
+scheduling and data-quality validation.
 
 ## Repository structure
 
@@ -11,9 +11,11 @@ pipelines/
   data-validation/        Data validation & conditional processing pipeline
 infrastructure/
   kueue/                  Kueue resource-quota & preemption manifests
-  vault/                  HashiCorp Vault deployment manifests
   nfs-server/             NFS Ganesha server for shared storage
   lb-test/                LoadBalancer smoke-test pod + service
+inference/
+  pd-disaggregation/      llm-d prefill/decode disaggregation vs aggregated ITL demo
+grafana/                  Grafana (reads thanos-querier) + vLLM dashboard
 docs/                     Reference documentation (PDFs, etc.)
 requirements.txt          Python dependencies for pipeline compilation
 ```
@@ -28,8 +30,8 @@ Trains a scikit-learn RandomForest classifier on the Iris dataset, evaluates it,
 and conditionally exports the model when accuracy meets a configurable threshold.
 
 ```
-fetch_secret_from_vault   fetch_data_from_uri
-              \                /
+          fetch_data_from_uri
+                  |
            preprocess_data
                   |
              train_model
@@ -46,14 +48,11 @@ fetch_secret_from_vault   fetch_data_from_uri
 | `pipeline.py` | KFP v2 Python pipeline source |
 | `iris_training_pipeline.yaml` | Compiled pipeline YAML (ready to upload) |
 | `uri-connection.yaml` | OpenShift AI data connection for the Iris CSV |
-| `vault-uri-connection.yaml` | OpenShift AI data connection for Vault endpoint |
 
 #### Pipeline parameters
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `vault_uri` | *(Vault KV endpoint)* | URI for fetching the API key |
-| `vault_token` | *(empty)* | Vault authentication token |
 | `data_uri` | *(GitHub raw CSV)* | URI of the Iris CSV dataset |
 | `test_size` | `0.2` | Fraction of data held out for testing |
 | `n_estimators` | `100` | Number of trees in the RandomForest |
@@ -153,11 +152,11 @@ python pipelines/iris-training/pipeline.py
 python pipelines/data-validation/data_validation_pipeline.py
 ```
 
-> **Note:** Requires Python 3.9-3.12 (kfp 2.x does not yet support Python 3.13+).
-> If using Fedora 43+ with Python 3.14, compile in a container:
+> **Note:** Use Python 3.9–3.12 to compile. With a newer Python (for example
+> Python 3.14 on Fedora 43+), compile in a container instead:
 > ```bash
 > podman run --rm -v "$(pwd):/work:Z" -w /work python:3.11-slim \
->   bash -c "pip install -q kfp==2.12.1 && python pipelines/iris-training/pipeline.py"
+>   bash -c "pip install -q -r requirements.txt && python pipelines/iris-training/pipeline.py"
 > ```
 
 ---
@@ -190,8 +189,8 @@ oc apply -f infrastructure/kueue/05-kyverno-priority-class-policy.yaml
 | **ResourceFlavor** (`default-flavor`) | CPU/memory workloads — any node |
 | **ResourceFlavor** (`gpu-flavor`) | GPU workloads — node affinity via `nvidia.com/gpu.present: "true"` |
 | **WorkloadPriorityClass** | Three Kueue tiers: `pipeline-low-priority` (100), `pipeline-default-priority` (1000), `pipeline-high-priority` (10000) |
-| **ClusterQueue** | Enforces resource quotas (8 CPU / 16 Gi / 2 GPU) with `withinClusterQueue: LowerPriority` preemption |
-| **LocalQueue** | Namespaced queue that feeds into the ClusterQueue |
+| **ClusterQueue** | `team-a` (2 GPU) and `team-b` (1 GPU) in `gpu-cohort` sharing the 3× L40S; 16 CPU / 64 Gi each; idle GPUs borrowable, reclaimed via preemption |
+| **LocalQueue** | `team-a-local-queue` / `team-b-local-queue` in `first-ai-project` / `second-ai-project` (namespaces created with `kueue.openshift.io/managed=true`) |
 | **PriorityClass** | Three Kubernetes scheduler tiers matching the Kueue tiers above |
 | **Kyverno ClusterPolicy** | Mutates pods to copy the `kueue.x-k8s.io/priority-class` label into `spec.priorityClassName` |
 
@@ -228,11 +227,6 @@ integrations:
           operator: NotIn
           values: [kube-system, kueue-system]
 ```
-
-### Vault (`infrastructure/vault/`)
-
-HashiCorp Vault deployment for dev/demo secret management. See
-`infrastructure/vault/CREDENTIALS.md` for access details.
 
 ### NFS Server (`infrastructure/nfs-server/`)
 

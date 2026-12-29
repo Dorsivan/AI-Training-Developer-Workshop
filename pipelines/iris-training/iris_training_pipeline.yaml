@@ -1,6 +1,6 @@
 # PIPELINE DEFINITION
 # Name: iris-classifier-training-pipeline
-# Description: Fetch an API key from Vault, fetch data from a URI connection, train, evaluate, and conditionally export an Iris classifier on OpenShift AI.
+# Description: Fetch data from a URI connection, train, evaluate, and conditionally export an Iris classifier on OpenShift AI.
 # Inputs:
 #    accuracy_threshold: float [Default: 0.9]
 #    data_uri: str [Default: 'https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv']
@@ -8,8 +8,6 @@
 #    max_depth: int [Default: 5.0]
 #    n_estimators: int [Default: 100.0]
 #    test_size: float [Default: 0.2]
-#    vault_token: str [Default: '']
-#    vault_uri: str [Default: 'https://vault-vault.apps.ocp.lgvzs.sandbox180.opentlc.com/v1/secret/data/apikey']
 components:
   comp-condition-1:
     dag:
@@ -93,22 +91,6 @@ components:
           artifactType:
             schemaTitle: system.Artifact
             schemaVersion: 0.0.1
-  comp-fetch-secret-from-vault:
-    executorLabel: exec-fetch-secret-from-vault
-    inputDefinitions:
-      parameters:
-        secret_key:
-          defaultValue: key
-          isOptional: true
-          parameterType: STRING
-        vault_token:
-          parameterType: STRING
-        vault_uri:
-          parameterType: STRING
-    outputDefinitions:
-      parameters:
-        Output:
-          parameterType: STRING
   comp-preprocess-data:
     executorLabel: exec-preprocess-data
     inputDefinitions:
@@ -193,10 +175,10 @@ deploymentSpec:
         - -c
         - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
           \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
-          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.12.1'\
-          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"'  &&\
-          \  python3 -m pip install --quiet --no-warn-script-location 'scikit-learn==1.5.2'\
-          \ 'pandas==2.2.3' 'joblib==1.4.2' && \"$0\" \"$@\"\n"
+          \ python3 -m pip install --quiet --no-warn-script-location 'scikit-learn==1.5.2'\
+          \ 'pandas==2.2.3' 'joblib==1.4.2'  &&  python3 -m pip install --quiet --no-warn-script-location\
+          \ 'kfp==2.17.0' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"\
+          3.9\"' && \"$0\" \"$@\"\n"
         - sh
         - -ec
         - 'program_path=$(mktemp -d)
@@ -237,10 +219,10 @@ deploymentSpec:
         - -c
         - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
           \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
-          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.12.1'\
-          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"'  &&\
-          \  python3 -m pip install --quiet --no-warn-script-location 'joblib==1.4.2'\
-          \ && \"$0\" \"$@\"\n"
+          \ python3 -m pip install --quiet --no-warn-script-location 'joblib==1.4.2'\
+          \  &&  python3 -m pip install --quiet --no-warn-script-location 'kfp==2.17.0'\
+          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"\
+          $0\" \"$@\"\n"
         - sh
         - -ec
         - 'program_path=$(mktemp -d)
@@ -271,7 +253,7 @@ deploymentSpec:
         - -c
         - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
           \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
-          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.12.1'\
+          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.17.0'\
           \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"\
           $0\" \"$@\"\n"
         - sh
@@ -292,44 +274,6 @@ deploymentSpec:
           \n    with open(raw_data_path) as f:\n        line_count = sum(1 for _ in\
           \ f) - 1\n    print(f\"Downloaded {line_count} rows\")\n\n"
         image: registry.redhat.io/ubi9/python-311:latest
-    exec-fetch-secret-from-vault:
-      container:
-        args:
-        - --executor_input
-        - '{{$}}'
-        - --function_to_execute
-        - fetch_secret_from_vault
-        command:
-        - sh
-        - -c
-        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
-          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
-          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.12.1'\
-          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"\
-          $0\" \"$@\"\n"
-        - sh
-        - -ec
-        - 'program_path=$(mktemp -d)
-
-
-          printf "%s" "$0" > "$program_path/ephemeral_component.py"
-
-          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
-
-          '
-        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
-          \ *\n\ndef fetch_secret_from_vault(\n    vault_uri: str,\n    vault_token:\
-          \ str,\n    secret_key: str = \"key\",\n) -> str:\n    \"\"\"Fetch a secret\
-          \ value from HashiCorp Vault via its KV v2 API.\"\"\"\n    import json\n\
-          \    import ssl\n    import urllib.request\n\n    ctx = ssl.create_default_context()\n\
-          \    ctx.check_hostname = False\n    ctx.verify_mode = ssl.CERT_NONE\n\n\
-          \    req = urllib.request.Request(vault_uri)\n    req.add_header(\"X-Vault-Token\"\
-          , vault_token)\n\n    with urllib.request.urlopen(req, context=ctx) as resp:\n\
-          \        body = json.loads(resp.read())\n\n    value = body[\"data\"][\"\
-          data\"][secret_key]\n    masked = value[:4] + \"****\" + value[-4:]\n  \
-          \  print(f\"Retrieved secret '{secret_key}' from Vault: {masked}\")\n  \
-          \  return value\n\n"
-        image: registry.redhat.io/ubi9/python-311:latest
     exec-preprocess-data:
       container:
         args:
@@ -342,10 +286,10 @@ deploymentSpec:
         - -c
         - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
           \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
-          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.12.1'\
-          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"'  &&\
-          \  python3 -m pip install --quiet --no-warn-script-location 'scikit-learn==1.5.2'\
-          \ 'pandas==2.2.3' && \"$0\" \"$@\"\n"
+          \ python3 -m pip install --quiet --no-warn-script-location 'scikit-learn==1.5.2'\
+          \ 'pandas==2.2.3'  &&  python3 -m pip install --quiet --no-warn-script-location\
+          \ 'kfp==2.17.0' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"\
+          3.9\"' && \"$0\" \"$@\"\n"
         - sh
         - -ec
         - 'program_path=$(mktemp -d)
@@ -392,10 +336,10 @@ deploymentSpec:
         - -c
         - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
           \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
-          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.12.1'\
-          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"'  &&\
-          \  python3 -m pip install --quiet --no-warn-script-location 'scikit-learn==1.5.2'\
-          \ 'pandas==2.2.3' 'joblib==1.4.2' && \"$0\" \"$@\"\n"
+          \ python3 -m pip install --quiet --no-warn-script-location 'scikit-learn==1.5.2'\
+          \ 'pandas==2.2.3' 'joblib==1.4.2'  &&  python3 -m pip install --quiet --no-warn-script-location\
+          \ 'kfp==2.17.0' '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"\
+          3.9\"' && \"$0\" \"$@\"\n"
         - sh
         - -ec
         - 'program_path=$(mktemp -d)
@@ -420,8 +364,8 @@ deploymentSpec:
           \ estimators, max_depth={max_depth}\")\n\n"
         image: registry.redhat.io/ubi9/python-311:latest
 pipelineInfo:
-  description: Fetch an API key from Vault, fetch data from a URI connection, train,
-    evaluate, and conditionally export an Iris classifier on OpenShift AI.
+  description: Fetch data from a URI connection, train, evaluate, and conditionally
+    export an Iris classifier on OpenShift AI.
   name: iris-classifier-training-pipeline
 root:
   dag:
@@ -485,19 +429,6 @@ root:
               componentInputParameter: data_uri
         taskInfo:
           name: fetch-data-from-uri
-      fetch-secret-from-vault:
-        cachingOptions:
-          enableCache: true
-        componentRef:
-          name: comp-fetch-secret-from-vault
-        inputs:
-          parameters:
-            vault_token:
-              componentInputParameter: vault_token
-            vault_uri:
-              componentInputParameter: vault_uri
-        taskInfo:
-          name: fetch-secret-from-vault
       preprocess-data:
         cachingOptions:
           enableCache: true
@@ -505,7 +436,6 @@ root:
           name: comp-preprocess-data
         dependentTasks:
         - fetch-data-from-uri
-        - fetch-secret-from-vault
         inputs:
           artifacts:
             raw_data_path:
@@ -569,13 +499,35 @@ root:
         defaultValue: 0.2
         isOptional: true
         parameterType: NUMBER_DOUBLE
-      vault_token:
-        defaultValue: ''
-        isOptional: true
-        parameterType: STRING
-      vault_uri:
-        defaultValue: https://vault-vault.apps.ocp.lgvzs.sandbox180.opentlc.com/v1/secret/data/apikey
-        isOptional: true
-        parameterType: STRING
 schemaVersion: 2.1.0
-sdkVersion: kfp-2.12.1
+sdkVersion: kfp-2.17.0
+---
+platforms:
+  kubernetes:
+    deploymentSpec:
+      executors:
+        exec-evaluate-model:
+          podMetadata:
+            labels:
+              kueue.x-k8s.io/priority-class: pipeline-default-priority
+              kueue.x-k8s.io/queue-name: team-a-local-queue
+        exec-export-model:
+          podMetadata:
+            labels:
+              kueue.x-k8s.io/priority-class: pipeline-default-priority
+              kueue.x-k8s.io/queue-name: team-a-local-queue
+        exec-fetch-data-from-uri:
+          podMetadata:
+            labels:
+              kueue.x-k8s.io/priority-class: pipeline-default-priority
+              kueue.x-k8s.io/queue-name: team-a-local-queue
+        exec-preprocess-data:
+          podMetadata:
+            labels:
+              kueue.x-k8s.io/priority-class: pipeline-default-priority
+              kueue.x-k8s.io/queue-name: team-a-local-queue
+        exec-train-model:
+          podMetadata:
+            labels:
+              kueue.x-k8s.io/priority-class: pipeline-default-priority
+              kueue.x-k8s.io/queue-name: team-a-local-queue

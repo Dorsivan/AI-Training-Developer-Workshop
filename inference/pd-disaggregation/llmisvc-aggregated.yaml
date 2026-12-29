@@ -1,0 +1,50 @@
+# Baseline: two ordinary (aggregated) vLLM replicas, 1 L40S each.
+#
+# Every replica does both prefill and decode. When a new long prompt arrives,
+# its prefill is batched together with the decode steps of the requests that
+# are already streaming, so those requests see a long gap between tokens.
+# Under steady traffic with long prompts this shows up as high p90/p99 ITL.
+#
+# Uses the same 2 GPUs as llmisvc-disaggregated.yaml, so the comparison is
+# GPU-for-GPU fair. The vLLM flags are identical in both files on purpose.
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: qwen-aggregated
+  namespace: pd-demo
+  annotations:
+    # Demo only: skip token auth so the benchmark Job can call the endpoint
+    # without a bearer token. Remove for anything real.
+    security.opendatahub.io/enable-auth: "false"
+spec:
+  model:
+    # Weights were downloaded once to the shared NFS PVC by 01-model-pvc.yaml
+    # (Qwen2.5-7B-Instruct: ungated; GQA with 4 KV heads keeps the KV cache at
+    # ~56 KiB/token in BF16, which matters when it has to cross plain TCP).
+    uri: pvc://model-weights/Qwen2.5-7B-Instruct
+    name: Qwen/Qwen2.5-7B-Instruct
+  replicas: 2
+  router:
+    gateway: {}
+    route: {}
+    scheduler: {}
+  template:
+    containers:
+      - name: main
+        env:
+          # --max-num-batched-tokens caps how many tokens one engine step may
+          # process. A 3000-token prompt fits in a single 4096-token step, so
+          # every decode in the same batch waits for the whole prefill. Lower
+          # it (e.g. 512) to see chunked prefill shrink the ITL spikes, at the
+          # cost of slower prefill. That trade-off is the point of the demo.
+          - name: VLLM_ADDITIONAL_ARGS
+            value: "--max-model-len=8192 --max-num-batched-tokens=4096 --gpu-memory-utilization=0.90"
+        resources:
+          requests:
+            cpu: "4"
+            memory: 32Gi
+            nvidia.com/gpu: "1"
+          limits:
+            cpu: "8"
+            memory: 48Gi
+            nvidia.com/gpu: "1"

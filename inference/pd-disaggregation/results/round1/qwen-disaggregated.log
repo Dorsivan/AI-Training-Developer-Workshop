@@ -1,0 +1,1293 @@
+Target: http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated  label: qwen-disaggregated
+Input lengths: 1000 3000 6000  rates: 0.5 1 1.5 2 2.5  prompts/point: 120
+
+######## qwen-disaggregated: input=1000 tokens @ 0.5 req/s ########
+W1228 18:41:22.696000 4 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 18:41:32,497 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 18:41:32,497 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 18:41:32,500 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f879f93f2e0>, trust_remote_code=False, seed=4210002, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=0.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in1000-rate0.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-b6c6f8db-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=4) INFO 12-28 18:41:33 [utils.py:88] Sampling input_len from [1000, 1000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 0.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:05<11:31,  5.81s/it]  2%|▏         | 2/120 [00:06<05:14,  2.66s/it]  2%|▎         | 3/120 [00:09<05:51,  3.00s/it]  3%|▎         | 4/120 [00:14<07:32,  3.90s/it]  4%|▍         | 5/120 [00:18<07:05,  3.70s/it]  5%|▌         | 6/120 [00:19<05:09,  2.71s/it]  6%|▌         | 7/120 [00:19<03:39,  1.94s/it]  7%|▋         | 8/120 [00:20<03:22,  1.81s/it]  8%|▊         | 9/120 [00:21<02:28,  1.34s/it]  8%|▊         | 10/120 [00:22<02:36,  1.43s/it]  9%|▉         | 11/120 [00:23<02:13,  1.23s/it] 10%|█         | 12/120 [00:28<04:14,  2.35s/it] 11%|█         | 13/120 [00:30<04:04,  2.29s/it] 12%|█▏        | 14/120 [00:30<02:57,  1.67s/it] 12%|█▎        | 15/120 [00:31<02:28,  1.41s/it] 13%|█▎        | 16/120 [00:33<02:25,  1.40s/it] 14%|█▍        | 17/120 [00:33<02:01,  1.18s/it] 15%|█▌        | 18/120 [00:35<02:03,  1.21s/it] 16%|█▌        | 19/120 [00:36<02:20,  1.39s/it] 17%|█▋        | 20/120 [00:49<07:40,  4.61s/it] 18%|█▊        | 22/120 [00:50<04:35,  2.81s/it] 19%|█▉        | 23/120 [00:51<03:45,  2.32s/it] 20%|██        | 24/120 [00:52<03:20,  2.09s/it] 21%|██        | 25/120 [00:55<03:41,  2.33s/it] 22%|██▏       | 26/120 [00:57<03:15,  2.08s/it] 22%|██▎       | 27/120 [00:58<03:04,  1.98s/it] 24%|██▍       | 29/120 [00:59<01:43,  1.14s/it] 26%|██▌       | 31/120 [01:00<01:21,  1.09it/s] 27%|██▋       | 32/120 [01:02<01:41,  1.16s/it] 28%|██▊       | 33/120 [01:04<01:58,  1.36s/it] 28%|██▊       | 34/120 [01:06<02:08,  1.49s/it] 29%|██▉       | 35/120 [01:10<03:04,  2.17s/it] 30%|███       | 36/120 [01:10<02:24,  1.71s/it] 31%|███       | 37/120 [01:10<01:45,  1.27s/it] 32%|███▏      | 38/120 [01:12<01:51,  1.35s/it] 32%|███▎      | 39/120 [01:13<01:53,  1.41s/it] 33%|███▎      | 40/120 [01:16<02:19,  1.74s/it] 34%|███▍      | 41/120 [01:16<01:39,  1.26s/it] 35%|███▌      | 42/120 [01:19<02:06,  1.62s/it] 36%|███▌      | 43/120 [01:21<02:27,  1.91s/it] 37%|███▋      | 44/120 [01:21<01:46,  1.40s/it] 38%|███▊      | 45/120 [01:25<02:34,  2.06s/it] 38%|███▊      | 46/120 [01:25<01:48,  1.47s/it] 39%|███▉      | 47/120 [01:37<05:26,  4.47s/it] 40%|████      | 48/120 [01:39<04:34,  3.82s/it] 41%|████      | 49/120 [01:42<04:11,  3.54s/it] 42%|████▏     | 50/120 [01:47<04:40,  4.00s/it] 42%|████▎     | 51/120 [01:48<03:44,  3.25s/it] 43%|████▎     | 52/120 [01:51<03:23,  2.99s/it] 44%|████▍     | 53/120 [01:52<02:45,  2.47s/it] 45%|████▌     | 54/120 [01:52<01:57,  1.78s/it] 46%|████▌     | 55/120 [01:57<02:57,  2.72s/it] 48%|████▊     | 57/120 [01:58<01:51,  1.77s/it] 48%|████▊     | 58/120 [01:59<01:24,  1.36s/it] 49%|████▉     | 59/120 [01:59<01:08,  1.13s/it] 51%|█████     | 61/120 [02:00<00:45,  1.31it/s] 52%|█████▏    | 62/120 [02:00<00:40,  1.44it/s] 52%|█████▎    | 63/120 [02:02<00:54,  1.04it/s] 53%|█████▎    | 64/120 [02:02<00:49,  1.13it/s] 54%|█████▍    | 65/120 [02:03<00:37,  1.45it/s] 56%|█████▌    | 67/120 [02:04<00:35,  1.48it/s] 57%|█████▋    | 68/120 [02:04<00:31,  1.65it/s] 57%|█████▊    | 69/120 [02:05<00:26,  1.91it/s] 58%|█████▊    | 70/120 [02:08<01:03,  1.27s/it] 59%|█████▉    | 71/120 [02:08<00:52,  1.07s/it] 60%|██████    | 72/120 [02:10<00:54,  1.14s/it] 61%|██████    | 73/120 [02:17<02:19,  2.97s/it] 62%|██████▏   | 74/120 [02:19<02:05,  2.72s/it] 62%|██████▎   | 75/120 [02:22<01:56,  2.59s/it] 63%|██████▎   | 76/120 [02:23<01:35,  2.17s/it] 64%|██████▍   | 77/120 [02:23<01:11,  1.66s/it] 65%|██████▌   | 78/120 [02:24<01:00,  1.43s/it] 67%|██████▋   | 80/120 [02:27<01:00,  1.51s/it] 68%|██████▊   | 81/120 [02:32<01:26,  2.21s/it] 68%|██████▊   | 82/120 [02:38<02:00,  3.18s/it] 69%|██████▉   | 83/120 [02:39<01:37,  2.63s/it] 70%|███████   | 84/120 [02:39<01:11,  1.98s/it] 71%|███████   | 85/120 [02:42<01:19,  2.27s/it] 72%|███████▎  | 87/120 [02:43<00:51,  1.55s/it] 73%|███████▎  | 88/120 [02:45<00:49,  1.56s/it] 74%|███████▍  | 89/120 [02:47<00:54,  1.75s/it] 75%|███████▌  | 90/120 [02:51<01:10,  2.36s/it] 76%|███████▌  | 91/120 [02:55<01:18,  2.69s/it] 77%|███████▋  | 92/120 [02:55<00:58,  2.08s/it] 78%|███████▊  | 93/120 [02:59<01:10,  2.62s/it] 79%|███████▉  | 95/120 [03:00<00:37,  1.49s/it] 80%|████████  | 96/120 [03:02<00:41,  1.74s/it] 81%|████████  | 97/120 [03:03<00:32,  1.40s/it] 82%|████████▏ | 98/120 [03:05<00:35,  1.62s/it] 82%|████████▎ | 99/120 [03:05<00:26,  1.27s/it] 83%|████████▎ | 100/120 [03:08<00:37,  1.87s/it] 84%|████████▍ | 101/120 [03:10<00:30,  1.62s/it] 85%|████████▌ | 102/120 [03:10<00:22,  1.24s/it] 86%|████████▌ | 103/120 [03:16<00:46,  2.73s/it] 87%|████████▋ | 104/120 [03:20<00:49,  3.09s/it] 88%|████████▊ | 105/120 [03:21<00:37,  2.51s/it] 88%|████████▊ | 106/120 [03:23<00:31,  2.26s/it] 89%|████████▉ | 107/120 [03:26<00:30,  2.37s/it] 90%|█████████ | 108/120 [03:32<00:44,  3.70s/it] 91%|█████████ | 109/120 [03:36<00:39,  3.60s/it] 92%|█████████▏| 110/120 [03:39<00:33,  3.37s/it] 92%|█████████▎| 111/120 [03:41<00:29,  3.24s/it] 93%|█████████▎| 112/120 [03:43<00:22,  2.86s/it] 94%|█████████▍| 113/120 [03:45<00:16,  2.32s/it] 95%|█████████▌| 114/120 [03:49<00:17,  2.83s/it] 96%|█████████▌| 115/120 [03:50<00:11,  2.39s/it] 97%|█████████▋| 116/120 [03:52<00:09,  2.42s/it] 98%|█████████▊| 117/120 [03:55<00:07,  2.60s/it] 98%|█████████▊| 118/120 [03:58<00:05,  2.67s/it] 99%|█████████▉| 119/120 [04:02<00:02,  2.92s/it]100%|██████████| 120/120 [04:05<00:00,  3.02s/it]100%|██████████| 120/120 [04:05<00:00,  2.05s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           0.50      
+Benchmark duration (s):                  245.50    
+Total input tokens:                      120000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              0.49      
+Output token throughput (tok/s):         125.13    
+Peak output token throughput (tok/s):    454.00    
+Peak concurrent requests:                12.00     
+Total token throughput (tok/s):          613.94    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          279.94    
+Median TTFT (ms):                        274.18    
+P50 TTFT (ms):                           274.18    
+P90 TTFT (ms):                           321.89    
+P99 TTFT (ms):                           364.20    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          21.37     
+Median TPOT (ms):                        21.41     
+P50 TPOT (ms):                           21.41     
+P90 TPOT (ms):                           21.76     
+P99 TPOT (ms):                           22.22     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           21.37     
+Median ITL (ms):                         21.13     
+P50 ITL (ms):                            21.13     
+P90 ITL (ms):                            21.93     
+P99 ITL (ms):                            42.48     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          5729.04   
+Median E2EL (ms):                        5735.54   
+P50 E2EL (ms):                           5735.54   
+P90 E2EL (ms):                           5850.05   
+P99 E2EL (ms):                           5962.64   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "_check_text"
+ - leaked function "_register_map"
+ - leaked function "enum_type"
+ - leaked function ""
+ - leaked function ""
+ - leaked function "close"
+ - leaked function "get_table_names"
+ - leaked function "query_progress"
+ - leaked function ""
+ - leaked function "close"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 0.5, "completed": 120, "failed": 0, "request_throughput": 0.48880399448649686, "output_throughput": 125.1338225885432, "median_ttft_ms": 274.18222300002526, "p90_ttft_ms": 321.8900648000272, "p99_ttft_ms": 364.20002943901636, "mean_tpot_ms": 21.369023146274536, "p99_tpot_ms": 22.22354375317495, "mean_itl_ms": 21.371118353956295, "median_itl_ms": 21.12678100093035, "p90_itl_ms": 21.93278599952464, "p99_itl_ms": 42.48283860019022, "input_len": 1000, "output_len": 256}
+
+######## qwen-disaggregated: input=1000 tokens @ 1 req/s ########
+W1228 18:45:56.441000 42 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 18:46:05,315 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 18:46:05,315 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 18:46:05,317 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f5816952e80>, trust_remote_code=False, seed=4210004, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=1.0, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in1000-rate1.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-7549837b-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=42) INFO 12-28 18:46:06 [utils.py:88] Sampling input_len from [1000, 1000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 1.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:05<11:50,  5.97s/it]  2%|▏         | 2/120 [00:06<05:04,  2.58s/it]  2%|▎         | 3/120 [00:06<03:19,  1.70s/it]  3%|▎         | 4/120 [00:10<04:49,  2.49s/it]  4%|▍         | 5/120 [00:11<04:00,  2.09s/it]  6%|▌         | 7/120 [00:13<02:30,  1.33s/it]  7%|▋         | 8/120 [00:15<02:50,  1.53s/it]  8%|▊         | 9/120 [00:15<02:21,  1.27s/it]  8%|▊         | 10/120 [00:16<02:05,  1.14s/it]  9%|▉         | 11/120 [00:17<01:49,  1.00s/it] 10%|█         | 12/120 [00:18<01:42,  1.05it/s] 12%|█▏        | 14/120 [00:22<02:52,  1.63s/it] 12%|█▎        | 15/120 [00:23<02:30,  1.44s/it] 13%|█▎        | 16/120 [00:26<03:00,  1.74s/it] 15%|█▌        | 18/120 [00:29<02:48,  1.66s/it] 16%|█▌        | 19/120 [00:30<02:43,  1.62s/it] 17%|█▋        | 20/120 [00:33<03:03,  1.83s/it] 18%|█▊        | 21/120 [00:35<03:09,  1.92s/it] 18%|█▊        | 22/120 [00:36<02:34,  1.57s/it] 19%|█▉        | 23/120 [00:36<02:00,  1.24s/it] 20%|██        | 24/120 [00:36<01:29,  1.07it/s] 21%|██        | 25/120 [00:38<01:38,  1.03s/it] 22%|██▏       | 26/120 [00:38<01:16,  1.23it/s] 22%|██▎       | 27/120 [00:38<00:57,  1.62it/s] 23%|██▎       | 28/120 [00:39<01:06,  1.39it/s] 24%|██▍       | 29/120 [00:39<00:51,  1.77it/s] 26%|██▌       | 31/120 [00:40<00:37,  2.40it/s] 27%|██▋       | 32/120 [00:40<00:37,  2.33it/s] 28%|██▊       | 33/120 [00:42<01:01,  1.41it/s] 29%|██▉       | 35/120 [00:42<00:49,  1.71it/s] 30%|███       | 36/120 [00:43<00:54,  1.55it/s] 31%|███       | 37/120 [00:43<00:43,  1.92it/s] 32%|███▏      | 38/120 [00:45<01:08,  1.20it/s] 32%|███▎      | 39/120 [00:46<01:01,  1.32it/s] 33%|███▎      | 40/120 [00:48<01:26,  1.08s/it] 34%|███▍      | 41/120 [00:48<01:15,  1.05it/s] 35%|███▌      | 42/120 [00:48<00:57,  1.37it/s] 36%|███▌      | 43/120 [00:49<00:50,  1.51it/s] 37%|███▋      | 44/120 [00:49<00:40,  1.87it/s] 38%|███▊      | 45/120 [00:49<00:33,  2.22it/s] 38%|███▊      | 46/120 [00:50<00:26,  2.77it/s] 39%|███▉      | 47/120 [00:52<01:19,  1.09s/it] 40%|████      | 48/120 [00:53<01:07,  1.06it/s] 41%|████      | 49/120 [00:54<01:00,  1.18it/s] 42%|████▏     | 50/120 [00:54<00:58,  1.20it/s] 42%|████▎     | 51/120 [00:56<01:13,  1.07s/it] 43%|████▎     | 52/120 [00:57<01:12,  1.07s/it] 45%|████▌     | 54/120 [00:58<00:48,  1.35it/s] 46%|████▌     | 55/120 [00:58<00:42,  1.54it/s] 47%|████▋     | 56/120 [01:00<01:08,  1.08s/it] 48%|████▊     | 57/120 [01:01<00:56,  1.11it/s] 48%|████▊     | 58/120 [01:01<00:46,  1.33it/s] 49%|████▉     | 59/120 [01:03<01:02,  1.02s/it] 50%|█████     | 60/120 [01:04<01:01,  1.02s/it] 51%|█████     | 61/120 [01:04<00:45,  1.28it/s] 52%|█████▎    | 63/120 [01:07<00:54,  1.04it/s] 53%|█████▎    | 64/120 [01:07<00:52,  1.07it/s] 55%|█████▌    | 66/120 [01:08<00:38,  1.42it/s] 56%|█████▌    | 67/120 [01:09<00:34,  1.53it/s] 57%|█████▋    | 68/120 [01:11<00:51,  1.01it/s] 57%|█████▊    | 69/120 [01:11<00:41,  1.24it/s] 58%|█████▊    | 70/120 [01:11<00:30,  1.62it/s] 60%|██████    | 72/120 [01:14<00:43,  1.11it/s] 61%|██████    | 73/120 [01:14<00:41,  1.12it/s] 62%|██████▏   | 74/120 [01:16<00:47,  1.03s/it] 62%|██████▎   | 75/120 [01:16<00:40,  1.11it/s] 63%|██████▎   | 76/120 [01:17<00:34,  1.28it/s] 64%|██████▍   | 77/120 [01:19<00:43,  1.02s/it] 65%|██████▌   | 78/120 [01:19<00:39,  1.06it/s] 66%|██████▌   | 79/120 [01:20<00:31,  1.30it/s] 67%|██████▋   | 80/120 [01:20<00:29,  1.37it/s] 68%|██████▊   | 81/120 [01:22<00:45,  1.15s/it] 68%|██████▊   | 82/120 [01:24<00:44,  1.16s/it] 69%|██████▉   | 83/120 [01:24<00:37,  1.00s/it] 70%|███████   | 84/120 [01:25<00:32,  1.12it/s] 71%|███████   | 85/120 [01:28<00:54,  1.55s/it] 72%|███████▏  | 86/120 [01:29<00:48,  1.41s/it] 72%|███████▎  | 87/120 [01:32<00:59,  1.81s/it] 73%|███████▎  | 88/120 [01:32<00:44,  1.40s/it] 75%|███████▌  | 90/120 [01:33<00:31,  1.05s/it] 76%|███████▌  | 91/120 [01:34<00:25,  1.15it/s] 77%|███████▋  | 92/120 [01:34<00:19,  1.44it/s] 78%|███████▊  | 93/120 [01:35<00:21,  1.25it/s] 78%|███████▊  | 94/120 [01:38<00:32,  1.25s/it] 79%|███████▉  | 95/120 [01:38<00:25,  1.02s/it] 80%|████████  | 96/120 [01:39<00:25,  1.04s/it] 81%|████████  | 97/120 [01:39<00:18,  1.23it/s] 82%|████████▏ | 98/120 [01:40<00:17,  1.24it/s] 82%|████████▎ | 99/120 [01:41<00:17,  1.19it/s] 83%|████████▎ | 100/120 [01:42<00:14,  1.34it/s] 84%|████████▍ | 101/120 [01:42<00:14,  1.33it/s] 85%|████████▌ | 102/120 [01:43<00:11,  1.54it/s] 86%|████████▌ | 103/120 [01:43<00:08,  1.91it/s] 87%|████████▋ | 104/120 [01:44<00:10,  1.47it/s] 88%|████████▊ | 105/120 [01:48<00:24,  1.65s/it] 88%|████████▊ | 106/120 [01:49<00:20,  1.46s/it] 89%|████████▉ | 107/120 [01:50<00:17,  1.37s/it] 91%|█████████ | 109/120 [01:52<00:12,  1.15s/it] 92%|█████████▎| 111/120 [01:53<00:07,  1.19it/s] 93%|█████████▎| 112/120 [01:56<00:10,  1.29s/it] 94%|█████████▍| 113/120 [01:57<00:09,  1.33s/it] 95%|█████████▌| 114/120 [01:57<00:06,  1.04s/it] 96%|█████████▌| 115/120 [01:59<00:06,  1.30s/it] 97%|█████████▋| 116/120 [02:00<00:04,  1.04s/it] 98%|█████████▊| 117/120 [02:02<00:04,  1.50s/it] 98%|█████████▊| 118/120 [02:03<00:02,  1.28s/it] 99%|█████████▉| 119/120 [02:04<00:01,  1.25s/it]100%|██████████| 120/120 [02:05<00:00,  1.18s/it]100%|██████████| 120/120 [02:05<00:00,  1.05s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           1.00      
+Benchmark duration (s):                  125.61    
+Total input tokens:                      120000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              0.96      
+Output token throughput (tok/s):         244.56    
+Peak output token throughput (tok/s):    518.00    
+Peak concurrent requests:                14.00     
+Total token throughput (tok/s):          1199.90   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          289.66    
+Median TTFT (ms):                        275.61    
+P50 TTFT (ms):                           275.61    
+P90 TTFT (ms):                           356.32    
+P99 TTFT (ms):                           401.83    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          21.41     
+Median TPOT (ms):                        21.37     
+P50 TPOT (ms):                           21.37     
+P90 TPOT (ms):                           21.61     
+P99 TPOT (ms):                           21.91     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           21.41     
+Median ITL (ms):                         21.22     
+P50 ITL (ms):                            21.22     
+P90 ITL (ms):                            22.21     
+P99 ITL (ms):                            44.16     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          5748.53   
+Median E2EL (ms):                        5735.08   
+P50 E2EL (ms):                           5735.08   
+P90 E2EL (ms):                           5829.02   
+P99 E2EL (ms):                           5902.72   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "df"
+ - leaked function "__eq__"
+ - leaked function "map_type"
+ - leaked function "abort"
+ - leaked function "fetchmany"
+ - leaked function "_register_arrow_source"
+ - leaked function "fetchone"
+ - leaked function "to_box"
+ - leaked function "fetchnumpy"
+ - leaked function "append_rows"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 1.0, "completed": 120, "failed": 0, "request_throughput": 0.9553311505398588, "output_throughput": 244.56477453820386, "median_ttft_ms": 275.607168499846, "p90_ttft_ms": 356.31919679908606, "p99_ttft_ms": 401.82658503938, "mean_tpot_ms": 21.407338808790303, "p99_tpot_ms": 21.912323230354076, "mean_itl_ms": 21.4073388087903, "median_itl_ms": 21.21546299986221, "p90_itl_ms": 22.208303000297747, "p99_itl_ms": 44.16311133090852, "input_len": 1000, "output_len": 256}
+
+######## qwen-disaggregated: input=1000 tokens @ 1.5 req/s ########
+W1228 18:48:29.111000 78 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 18:48:38,013 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 18:48:38,013 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 18:48:38,015 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f8328cff1a0>, trust_remote_code=False, seed=4210006, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=1.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in1000-rate1.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-8d9c80a0-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=78) INFO 12-28 18:48:38 [utils.py:88] Sampling input_len from [1000, 1000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 1.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<13:29,  6.80s/it]  2%|▏         | 2/120 [00:08<07:12,  3.67s/it]  2%|▎         | 3/120 [00:11<06:28,  3.32s/it]  4%|▍         | 5/120 [00:11<03:06,  1.62s/it]  5%|▌         | 6/120 [00:12<02:20,  1.23s/it]  6%|▌         | 7/120 [00:12<01:42,  1.11it/s]  8%|▊         | 9/120 [00:12<01:04,  1.72it/s]  8%|▊         | 10/120 [00:12<00:51,  2.15it/s]  9%|▉         | 11/120 [00:14<01:20,  1.35it/s] 11%|█         | 13/120 [00:14<00:52,  2.04it/s] 12%|█▎        | 15/120 [00:14<00:36,  2.85it/s] 13%|█▎        | 16/120 [00:14<00:32,  3.19it/s] 14%|█▍        | 17/120 [00:15<00:48,  2.11it/s] 15%|█▌        | 18/120 [00:16<00:43,  2.34it/s] 16%|█▌        | 19/120 [00:16<00:45,  2.23it/s] 17%|█▋        | 20/120 [00:18<01:33,  1.07it/s] 18%|█▊        | 21/120 [00:19<01:15,  1.31it/s] 18%|█▊        | 22/120 [00:19<01:03,  1.54it/s] 19%|█▉        | 23/120 [00:19<00:47,  2.04it/s] 20%|██        | 24/120 [00:21<01:35,  1.01it/s] 21%|██        | 25/120 [00:23<01:36,  1.01s/it] 22%|██▏       | 26/120 [00:24<01:48,  1.16s/it] 22%|██▎       | 27/120 [00:25<01:30,  1.02it/s] 24%|██▍       | 29/120 [00:25<00:58,  1.56it/s] 25%|██▌       | 30/120 [00:26<01:04,  1.39it/s] 26%|██▌       | 31/120 [00:27<01:00,  1.48it/s] 27%|██▋       | 32/120 [00:27<00:50,  1.75it/s] 28%|██▊       | 33/120 [00:28<00:53,  1.62it/s] 28%|██▊       | 34/120 [00:28<00:58,  1.48it/s] 29%|██▉       | 35/120 [00:30<01:18,  1.09it/s] 30%|███       | 36/120 [00:31<01:31,  1.09s/it] 32%|███▏      | 38/120 [00:34<01:31,  1.12s/it] 32%|███▎      | 39/120 [00:35<01:23,  1.03s/it] 33%|███▎      | 40/120 [00:35<01:13,  1.09it/s] 34%|███▍      | 41/120 [00:36<01:07,  1.17it/s] 35%|███▌      | 42/120 [00:36<01:00,  1.30it/s] 36%|███▌      | 43/120 [00:36<00:44,  1.71it/s] 37%|███▋      | 44/120 [00:38<00:55,  1.38it/s] 38%|███▊      | 45/120 [00:38<00:45,  1.65it/s] 38%|███▊      | 46/120 [00:38<00:39,  1.86it/s] 39%|███▉      | 47/120 [00:39<00:37,  1.95it/s] 41%|████      | 49/120 [00:39<00:27,  2.58it/s] 42%|████▏     | 50/120 [00:40<00:37,  1.87it/s] 42%|████▎     | 51/120 [00:40<00:32,  2.11it/s] 43%|████▎     | 52/120 [00:41<00:27,  2.44it/s] 44%|████▍     | 53/120 [00:41<00:23,  2.81it/s] 45%|████▌     | 54/120 [00:41<00:26,  2.45it/s] 46%|████▌     | 55/120 [00:42<00:36,  1.76it/s] 47%|████▋     | 56/120 [00:43<00:31,  2.04it/s] 48%|████▊     | 57/120 [00:44<00:37,  1.68it/s] 48%|████▊     | 58/120 [00:45<00:44,  1.39it/s] 49%|████▉     | 59/120 [00:45<00:42,  1.45it/s] 50%|█████     | 60/120 [00:46<00:42,  1.43it/s] 51%|█████     | 61/120 [00:46<00:31,  1.87it/s] 52%|█████▏    | 62/120 [00:47<00:45,  1.27it/s] 52%|█████▎    | 63/120 [00:48<00:36,  1.57it/s] 53%|█████▎    | 64/120 [00:48<00:35,  1.57it/s] 54%|█████▍    | 65/120 [00:50<00:55,  1.00s/it] 55%|█████▌    | 66/120 [00:51<00:53,  1.01it/s] 57%|█████▋    | 68/120 [00:52<00:40,  1.27it/s] 57%|█████▊    | 69/120 [00:54<00:46,  1.09it/s] 59%|█████▉    | 71/120 [00:54<00:32,  1.52it/s] 60%|██████    | 72/120 [00:56<00:48,  1.00s/it] 61%|██████    | 73/120 [00:56<00:37,  1.27it/s] 62%|██████▏   | 74/120 [00:57<00:30,  1.50it/s] 62%|██████▎   | 75/120 [00:57<00:28,  1.57it/s] 63%|██████▎   | 76/120 [00:58<00:24,  1.78it/s] 64%|██████▍   | 77/120 [00:58<00:23,  1.86it/s] 65%|██████▌   | 78/120 [00:59<00:22,  1.88it/s] 67%|██████▋   | 80/120 [00:59<00:14,  2.86it/s] 68%|██████▊   | 81/120 [01:00<00:16,  2.42it/s] 69%|██████▉   | 83/120 [01:01<00:18,  2.01it/s] 70%|███████   | 84/120 [01:02<00:27,  1.31it/s] 72%|███████▏  | 86/120 [01:04<00:25,  1.34it/s] 72%|███████▎  | 87/120 [01:05<00:23,  1.39it/s] 73%|███████▎  | 88/120 [01:05<00:18,  1.72it/s] 74%|███████▍  | 89/120 [01:05<00:17,  1.79it/s] 75%|███████▌  | 90/120 [01:05<00:14,  2.04it/s] 76%|███████▌  | 91/120 [01:07<00:21,  1.37it/s] 77%|███████▋  | 92/120 [01:07<00:19,  1.47it/s] 78%|███████▊  | 93/120 [01:08<00:17,  1.50it/s] 80%|████████  | 96/120 [01:10<00:15,  1.51it/s] 81%|████████  | 97/120 [01:10<00:13,  1.71it/s] 82%|████████▎ | 99/120 [01:13<00:16,  1.29it/s] 83%|████████▎ | 100/120 [01:14<00:16,  1.20it/s] 84%|████████▍ | 101/120 [01:15<00:18,  1.05it/s] 85%|████████▌ | 102/120 [01:16<00:18,  1.01s/it] 86%|████████▌ | 103/120 [01:17<00:15,  1.10it/s] 87%|████████▋ | 104/120 [01:17<00:11,  1.36it/s] 88%|████████▊ | 105/120 [01:18<00:12,  1.22it/s] 88%|████████▊ | 106/120 [01:18<00:08,  1.59it/s] 89%|████████▉ | 107/120 [01:21<00:14,  1.13s/it] 90%|█████████ | 108/120 [01:21<00:11,  1.05it/s] 92%|█████████▏| 110/120 [01:21<00:06,  1.66it/s] 92%|█████████▎| 111/120 [01:22<00:04,  2.08it/s] 95%|█████████▌| 114/120 [01:22<00:02,  2.51it/s] 97%|█████████▋| 116/120 [01:23<00:01,  2.69it/s] 98%|█████████▊| 117/120 [01:25<00:01,  1.68it/s] 99%|█████████▉| 119/120 [01:25<00:00,  2.08it/s]100%|██████████| 120/120 [01:25<00:00,  2.42it/s]100%|██████████| 120/120 [01:25<00:00,  1.40it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           1.50      
+Benchmark duration (s):                  85.84     
+Total input tokens:                      120000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              1.40      
+Output token throughput (tok/s):         357.86    
+Peak output token throughput (tok/s):    692.00    
+Peak concurrent requests:                17.00     
+Total token throughput (tok/s):          1755.76   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          328.80    
+Median TTFT (ms):                        312.10    
+P50 TTFT (ms):                           312.10    
+P90 TTFT (ms):                           415.47    
+P99 TTFT (ms):                           514.90    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          21.64     
+Median TPOT (ms):                        21.58     
+P50 TPOT (ms):                           21.58     
+P90 TPOT (ms):                           22.02     
+P99 TPOT (ms):                           22.08     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           21.66     
+Median ITL (ms):                         21.56     
+P50 ITL (ms):                            21.56     
+P90 ITL (ms):                            22.76     
+P99 ITL (ms):                            33.44     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          5847.71   
+Median E2EL (ms):                        5840.50   
+P50 E2EL (ms):                           5840.50   
+P90 E2EL (ms):                           5965.98   
+P99 E2EL (ms):                           6118.01   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "query_appender"
+ - leaked function "_bind"
+ - leaked function "commit"
+ - leaked function "appender"
+ - leaked function "fetchmany"
+ - leaked function "remove_function"
+ - leaked function "_prepare_script"
+ - leaked function "load_extension"
+ - leaked function "flush"
+ - leaked function "query_progress"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 1.5, "completed": 120, "failed": 0, "request_throughput": 1.3978945285010944, "output_throughput": 357.86099929628017, "median_ttft_ms": 312.10004199965624, "p90_ttft_ms": 415.47455309955694, "p99_ttft_ms": 514.897847660086, "mean_tpot_ms": 21.642787404771177, "p99_tpot_ms": 22.081751057175577, "mean_itl_ms": 21.663318000261622, "median_itl_ms": 21.563394999247976, "p90_itl_ms": 22.755482999855303, "p99_itl_ms": 33.437352400505894, "input_len": 1000, "output_len": 256}
+
+######## qwen-disaggregated: input=1000 tokens @ 2 req/s ########
+W1228 18:50:22.823000 113 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 18:50:32,659 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 18:50:32,659 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 18:50:32,661 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f331512ee80>, trust_remote_code=False, seed=4210008, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=2.0, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in1000-rate2.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-575dda3a-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=113) INFO 12-28 18:50:33 [utils.py:88] Sampling input_len from [1000, 1000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 2.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<12:01,  6.06s/it]  2%|▏         | 2/120 [00:06<05:53,  2.99s/it]  2%|▎         | 3/120 [00:07<03:21,  1.73s/it]  3%|▎         | 4/120 [00:08<02:49,  1.46s/it]  4%|▍         | 5/120 [00:09<02:22,  1.24s/it]  5%|▌         | 6/120 [00:09<01:53,  1.01it/s]  6%|▌         | 7/120 [00:09<01:20,  1.41it/s]  7%|▋         | 8/120 [00:09<01:02,  1.80it/s]  8%|▊         | 9/120 [00:10<01:14,  1.50it/s]  8%|▊         | 10/120 [00:11<01:18,  1.40it/s]  9%|▉         | 11/120 [00:13<01:43,  1.05it/s] 10%|█         | 12/120 [00:13<01:18,  1.38it/s] 11%|█         | 13/120 [00:13<01:01,  1.75it/s] 12%|█▏        | 14/120 [00:13<00:46,  2.29it/s] 12%|█▎        | 15/120 [00:13<00:35,  2.95it/s] 13%|█▎        | 16/120 [00:13<00:28,  3.63it/s] 14%|█▍        | 17/120 [00:14<00:35,  2.87it/s] 15%|█▌        | 18/120 [00:14<00:41,  2.47it/s] 16%|█▌        | 19/120 [00:16<01:13,  1.38it/s] 18%|█▊        | 21/120 [00:16<00:50,  1.96it/s] 18%|█▊        | 22/120 [00:17<00:55,  1.77it/s] 19%|█▉        | 23/120 [00:17<00:44,  2.19it/s] 20%|██        | 24/120 [00:19<01:18,  1.23it/s] 21%|██        | 25/120 [00:19<01:03,  1.49it/s] 22%|██▏       | 26/120 [00:20<00:59,  1.57it/s] 22%|██▎       | 27/120 [00:20<00:51,  1.82it/s] 23%|██▎       | 28/120 [00:20<00:41,  2.24it/s] 25%|██▌       | 30/120 [00:21<00:29,  3.09it/s] 26%|██▌       | 31/120 [00:21<00:35,  2.54it/s] 27%|██▋       | 32/120 [00:22<00:33,  2.65it/s] 28%|██▊       | 33/120 [00:22<00:33,  2.62it/s] 28%|██▊       | 34/120 [00:23<00:36,  2.36it/s] 29%|██▉       | 35/120 [00:23<00:36,  2.35it/s] 30%|███       | 36/120 [00:24<00:56,  1.48it/s] 31%|███       | 37/120 [00:25<00:45,  1.82it/s] 32%|███▏      | 38/120 [00:25<00:35,  2.31it/s] 32%|███▎      | 39/120 [00:25<00:30,  2.63it/s] 33%|███▎      | 40/120 [00:26<00:41,  1.92it/s] 34%|███▍      | 41/120 [00:27<00:42,  1.85it/s] 35%|███▌      | 42/120 [00:29<01:16,  1.03it/s] 37%|███▋      | 44/120 [00:29<00:44,  1.72it/s] 38%|███▊      | 45/120 [00:29<00:40,  1.87it/s] 38%|███▊      | 46/120 [00:29<00:35,  2.10it/s] 40%|████      | 48/120 [00:30<00:34,  2.08it/s] 42%|████▏     | 50/120 [00:32<00:40,  1.71it/s] 42%|████▎     | 51/120 [00:33<00:45,  1.51it/s] 43%|████▎     | 52/120 [00:33<00:40,  1.70it/s] 44%|████▍     | 53/120 [00:33<00:32,  2.06it/s] 45%|████▌     | 54/120 [00:34<00:25,  2.59it/s] 47%|████▋     | 56/120 [00:34<00:16,  3.81it/s] 48%|████▊     | 57/120 [00:35<00:24,  2.56it/s] 49%|████▉     | 59/120 [00:35<00:24,  2.49it/s] 51%|█████     | 61/120 [00:38<00:38,  1.52it/s] 52%|█████▏    | 62/120 [00:39<00:44,  1.29it/s] 52%|█████▎    | 63/120 [00:39<00:38,  1.49it/s] 53%|█████▎    | 64/120 [00:39<00:29,  1.87it/s] 54%|█████▍    | 65/120 [00:39<00:23,  2.36it/s] 56%|█████▌    | 67/120 [00:40<00:15,  3.51it/s] 57%|█████▋    | 68/120 [00:40<00:15,  3.45it/s] 58%|█████▊    | 70/120 [00:40<00:11,  4.54it/s] 59%|█████▉    | 71/120 [00:41<00:20,  2.45it/s] 60%|██████    | 72/120 [00:42<00:21,  2.25it/s] 61%|██████    | 73/120 [00:43<00:31,  1.50it/s] 62%|██████▏   | 74/120 [00:43<00:24,  1.89it/s] 62%|██████▎   | 75/120 [00:44<00:22,  1.96it/s] 63%|██████▎   | 76/120 [00:45<00:30,  1.46it/s] 64%|██████▍   | 77/120 [00:46<00:36,  1.18it/s] 65%|██████▌   | 78/120 [00:46<00:28,  1.49it/s] 66%|██████▌   | 79/120 [00:47<00:23,  1.74it/s] 67%|██████▋   | 80/120 [00:47<00:26,  1.49it/s] 68%|██████▊   | 81/120 [00:48<00:21,  1.84it/s] 68%|██████▊   | 82/120 [00:48<00:18,  2.03it/s] 70%|███████   | 84/120 [00:49<00:16,  2.12it/s] 71%|███████   | 85/120 [00:51<00:31,  1.12it/s] 72%|███████▏  | 86/120 [00:52<00:25,  1.33it/s] 72%|███████▎  | 87/120 [00:52<00:21,  1.57it/s] 73%|███████▎  | 88/120 [00:52<00:15,  2.00it/s] 74%|███████▍  | 89/120 [00:52<00:14,  2.07it/s] 75%|███████▌  | 90/120 [00:53<00:13,  2.29it/s] 76%|███████▌  | 91/120 [00:53<00:14,  2.06it/s] 78%|███████▊  | 93/120 [00:54<00:11,  2.29it/s] 78%|███████▊  | 94/120 [00:54<00:10,  2.46it/s] 80%|████████  | 96/120 [00:55<00:07,  3.30it/s] 81%|████████  | 97/120 [00:55<00:07,  3.13it/s] 82%|████████▏ | 98/120 [00:56<00:11,  1.95it/s] 82%|████████▎ | 99/120 [00:57<00:11,  1.89it/s] 84%|████████▍ | 101/120 [00:57<00:06,  2.85it/s] 85%|████████▌ | 102/120 [00:57<00:05,  3.12it/s] 86%|████████▌ | 103/120 [00:57<00:04,  3.59it/s] 87%|████████▋ | 104/120 [00:58<00:04,  3.24it/s] 88%|████████▊ | 105/120 [00:58<00:04,  3.68it/s] 88%|████████▊ | 106/120 [00:58<00:04,  3.41it/s] 89%|████████▉ | 107/120 [00:59<00:03,  3.38it/s] 90%|█████████ | 108/120 [00:59<00:04,  2.47it/s] 91%|█████████ | 109/120 [01:00<00:04,  2.62it/s] 92%|█████████▏| 110/120 [01:00<00:03,  2.89it/s] 92%|█████████▎| 111/120 [01:00<00:03,  2.99it/s] 93%|█████████▎| 112/120 [01:02<00:05,  1.55it/s] 94%|█████████▍| 113/120 [01:02<00:03,  1.98it/s] 95%|█████████▌| 114/120 [01:02<00:03,  1.72it/s] 96%|█████████▌| 115/120 [01:03<00:03,  1.53it/s] 97%|█████████▋| 116/120 [01:04<00:02,  1.71it/s] 98%|█████████▊| 117/120 [01:04<00:01,  1.91it/s] 98%|█████████▊| 118/120 [01:05<00:01,  1.96it/s] 99%|█████████▉| 119/120 [01:05<00:00,  2.04it/s]100%|██████████| 120/120 [01:05<00:00,  2.48it/s]100%|██████████| 120/120 [01:05<00:00,  1.83it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           2.00      
+Benchmark duration (s):                  65.74     
+Total input tokens:                      120000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              1.83      
+Output token throughput (tok/s):         467.29    
+Peak output token throughput (tok/s):    695.00    
+Peak concurrent requests:                21.00     
+Total token throughput (tok/s):          2292.62   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          353.40    
+Median TTFT (ms):                        334.02    
+P50 TTFT (ms):                           334.02    
+P90 TTFT (ms):                           425.53    
+P99 TTFT (ms):                           531.19    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          22.04     
+Median TPOT (ms):                        21.93     
+P50 TPOT (ms):                           21.93     
+P90 TPOT (ms):                           23.06     
+P99 TPOT (ms):                           23.34     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           22.04     
+Median ITL (ms):                         21.89     
+P50 ITL (ms):                            21.89     
+P90 ITL (ms):                            23.91     
+P99 ITL (ms):                            28.51     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          5973.21   
+Median E2EL (ms):                        5938.50   
+P50 E2EL (ms):                           5938.50   
+P90 E2EL (ms):                           6248.82   
+P99 E2EL (ms):                           6347.45   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function ""
+ - leaked function "get_table_names"
+ - leaked function "__exit__"
+ - leaked function "commit"
+ - leaked function "fetchall"
+ - leaked function "torch"
+ - leaked function "map_type"
+ - leaked function "fetch_df"
+ - leaked function "_check_text"
+ - leaked function "_register_values"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 2.0, "completed": 120, "failed": 0, "request_throughput": 1.825333305450471, "output_throughput": 467.2853261953206, "median_ttft_ms": 334.02410150029027, "p90_ttft_ms": 425.53174730001047, "p99_ttft_ms": 531.1931822293083, "mean_tpot_ms": 22.038458062222094, "p99_tpot_ms": 23.33759953548753, "mean_itl_ms": 22.038458062222094, "median_itl_ms": 21.892719499192026, "p90_itl_ms": 23.914664799303864, "p99_itl_ms": 28.514598278870835, "input_len": 1000, "output_len": 256}
+
+######## qwen-disaggregated: input=1000 tokens @ 2.5 req/s ########
+W1228 18:51:57.347000 150 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 18:52:06,352 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 18:52:06,352 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 18:52:06,354 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f3a9adcae80>, trust_remote_code=False, seed=4210010, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=2.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in1000-rate2.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-46e815cf-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=150) INFO 12-28 18:52:07 [utils.py:88] Sampling input_len from [1000, 1000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 2.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:05<11:47,  5.95s/it]  2%|▏         | 2/120 [00:06<05:07,  2.60s/it]  2%|▎         | 3/120 [00:06<03:18,  1.70s/it]  3%|▎         | 4/120 [00:07<02:17,  1.18s/it]  4%|▍         | 5/120 [00:07<01:33,  1.23it/s]  5%|▌         | 6/120 [00:07<01:13,  1.54it/s]  8%|▊         | 9/120 [00:07<00:33,  3.30it/s]  8%|▊         | 10/120 [00:08<00:33,  3.30it/s]  9%|▉         | 11/120 [00:09<01:03,  1.73it/s] 10%|█         | 12/120 [00:10<01:08,  1.58it/s] 11%|█         | 13/120 [00:10<00:57,  1.88it/s] 12%|█▏        | 14/120 [00:12<01:19,  1.34it/s] 13%|█▎        | 16/120 [00:12<00:47,  2.20it/s] 14%|█▍        | 17/120 [00:13<00:59,  1.72it/s] 15%|█▌        | 18/120 [00:13<00:47,  2.15it/s] 16%|█▌        | 19/120 [00:13<00:46,  2.18it/s] 18%|█▊        | 21/120 [00:14<00:45,  2.17it/s] 18%|█▊        | 22/120 [00:15<00:55,  1.77it/s] 19%|█▉        | 23/120 [00:16<01:01,  1.59it/s] 20%|██        | 24/120 [00:17<01:22,  1.16it/s] 21%|██        | 25/120 [00:18<01:06,  1.43it/s] 22%|██▏       | 26/120 [00:18<00:51,  1.82it/s] 24%|██▍       | 29/120 [00:19<00:34,  2.60it/s] 25%|██▌       | 30/120 [00:19<00:33,  2.65it/s] 26%|██▌       | 31/120 [00:20<00:44,  2.00it/s] 27%|██▋       | 32/120 [00:20<00:43,  2.03it/s] 28%|██▊       | 33/120 [00:22<01:05,  1.33it/s] 28%|██▊       | 34/120 [00:23<01:15,  1.14it/s] 29%|██▉       | 35/120 [00:23<00:56,  1.50it/s] 31%|███       | 37/120 [00:23<00:34,  2.42it/s] 32%|███▎      | 39/120 [00:24<00:34,  2.36it/s] 34%|███▍      | 41/120 [00:24<00:24,  3.16it/s] 35%|███▌      | 42/120 [00:25<00:30,  2.60it/s] 36%|███▌      | 43/120 [00:25<00:29,  2.61it/s] 37%|███▋      | 44/120 [00:26<00:31,  2.38it/s] 38%|███▊      | 45/120 [00:27<00:47,  1.57it/s] 38%|███▊      | 46/120 [00:27<00:38,  1.95it/s] 39%|███▉      | 47/120 [00:28<00:34,  2.14it/s] 40%|████      | 48/120 [00:29<00:54,  1.31it/s] 42%|████▏     | 50/120 [00:30<00:34,  2.04it/s] 43%|████▎     | 52/120 [00:30<00:23,  2.90it/s] 44%|████▍     | 53/120 [00:31<00:38,  1.72it/s] 45%|████▌     | 54/120 [00:32<00:32,  2.03it/s] 46%|████▌     | 55/120 [00:32<00:40,  1.62it/s] 47%|████▋     | 56/120 [00:33<00:31,  2.05it/s] 48%|████▊     | 57/120 [00:33<00:27,  2.31it/s] 50%|█████     | 60/120 [00:33<00:15,  3.98it/s] 51%|█████     | 61/120 [00:34<00:19,  3.05it/s] 52%|█████▏    | 62/120 [00:34<00:16,  3.46it/s] 52%|█████▎    | 63/120 [00:34<00:15,  3.71it/s] 53%|█████▎    | 64/120 [00:34<00:13,  4.29it/s] 55%|█████▌    | 66/120 [00:35<00:14,  3.83it/s] 56%|█████▌    | 67/120 [00:35<00:15,  3.44it/s] 57%|█████▋    | 68/120 [00:35<00:13,  3.89it/s] 58%|█████▊    | 70/120 [00:36<00:11,  4.53it/s] 59%|█████▉    | 71/120 [00:36<00:09,  5.00it/s] 60%|██████    | 72/120 [00:36<00:09,  5.30it/s] 61%|██████    | 73/120 [00:36<00:08,  5.37it/s] 62%|██████▏   | 74/120 [00:37<00:12,  3.63it/s] 63%|██████▎   | 76/120 [00:38<00:14,  3.09it/s] 65%|██████▌   | 78/120 [00:38<00:12,  3.46it/s] 66%|██████▌   | 79/120 [00:38<00:11,  3.48it/s] 67%|██████▋   | 80/120 [00:39<00:12,  3.29it/s] 68%|██████▊   | 81/120 [00:39<00:10,  3.85it/s] 68%|██████▊   | 82/120 [00:39<00:09,  3.97it/s] 69%|██████▉   | 83/120 [00:39<00:08,  4.32it/s] 70%|███████   | 84/120 [00:39<00:08,  4.26it/s] 71%|███████   | 85/120 [00:41<00:17,  1.97it/s] 72%|███████▎  | 87/120 [00:41<00:13,  2.38it/s] 74%|███████▍  | 89/120 [00:41<00:09,  3.34it/s] 75%|███████▌  | 90/120 [00:42<00:08,  3.67it/s] 76%|███████▌  | 91/120 [00:42<00:06,  4.18it/s] 77%|███████▋  | 92/120 [00:42<00:06,  4.37it/s] 78%|███████▊  | 93/120 [00:43<00:09,  2.91it/s] 79%|███████▉  | 95/120 [00:43<00:08,  2.96it/s] 80%|████████  | 96/120 [00:43<00:07,  3.28it/s] 81%|████████  | 97/120 [00:44<00:06,  3.53it/s] 82%|████████▎ | 99/120 [00:45<00:09,  2.27it/s] 83%|████████▎ | 100/120 [00:45<00:07,  2.68it/s] 84%|████████▍ | 101/120 [00:46<00:11,  1.70it/s] 85%|████████▌ | 102/120 [00:47<00:08,  2.10it/s] 86%|████████▌ | 103/120 [00:47<00:06,  2.49it/s] 87%|████████▋ | 104/120 [00:48<00:08,  1.95it/s] 88%|████████▊ | 105/120 [00:48<00:07,  2.08it/s] 88%|████████▊ | 106/120 [00:48<00:06,  2.10it/s] 89%|████████▉ | 107/120 [00:49<00:05,  2.58it/s] 90%|█████████ | 108/120 [00:49<00:03,  3.20it/s] 91%|█████████ | 109/120 [00:49<00:03,  3.51it/s] 92%|█████████▏| 110/120 [00:50<00:04,  2.18it/s] 92%|█████████▎| 111/120 [00:50<00:04,  2.06it/s] 94%|█████████▍| 113/120 [00:51<00:02,  3.44it/s] 96%|█████████▌| 115/120 [00:51<00:01,  4.52it/s] 98%|█████████▊| 117/120 [00:51<00:00,  4.51it/s] 98%|█████████▊| 118/120 [00:51<00:00,  4.65it/s] 99%|█████████▉| 119/120 [00:52<00:00,  4.68it/s]100%|██████████| 120/120 [00:53<00:00,  1.76it/s]100%|██████████| 120/120 [00:53<00:00,  2.23it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           2.50      
+Benchmark duration (s):                  53.75     
+Total input tokens:                      120000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              2.23      
+Output token throughput (tok/s):         571.52    
+Peak output token throughput (tok/s):    975.00    
+Peak concurrent requests:                30.00     
+Total token throughput (tok/s):          2804.04   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          391.62    
+Median TTFT (ms):                        357.42    
+P50 TTFT (ms):                           357.42    
+P90 TTFT (ms):                           521.71    
+P99 TTFT (ms):                           659.79    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          23.41     
+Median TPOT (ms):                        22.93     
+P50 TPOT (ms):                           22.93     
+P90 TPOT (ms):                           26.07     
+P99 TPOT (ms):                           26.13     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           23.41     
+Median ITL (ms):                         22.33     
+P50 ITL (ms):                            22.33     
+P90 ITL (ms):                            26.39     
+P99 ITL (ms):                            29.54     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          6360.53   
+Median E2EL (ms):                        6195.31   
+P50 E2EL (ms):                           6195.31   
+P90 E2EL (ms):                           7029.52   
+P99 E2EL (ms):                           7218.31   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "_submit"
+ - leaked function "__repr__"
+ - leaked function "enum_type"
+ - leaked function "fetch_df"
+ - leaked function "__enter__"
+ - leaked function "execute"
+ - leaked function "append"
+ - leaked function "filesystem_is_registered"
+ - leaked function "get_table_names"
+ - leaked function "cursor"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 2.5, "completed": 120, "failed": 0, "request_throughput": 2.2325171591175903, "output_throughput": 571.5243927341031, "median_ttft_ms": 357.42292649956653, "p90_ttft_ms": 521.7105194004034, "p99_ttft_ms": 659.790366580619, "mean_tpot_ms": 23.40750742349657, "p99_tpot_ms": 26.128899002710515, "mean_itl_ms": 23.40750742349657, "median_itl_ms": 22.330130499540246, "p90_itl_ms": 26.387707400135696, "p99_itl_ms": 29.536708259602154, "input_len": 1000, "output_len": 256}
+
+######## qwen-disaggregated: input=3000 tokens @ 0.5 req/s ########
+W1228 18:53:19.194000 186 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 18:53:28,552 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 18:53:28,552 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 18:53:28,554 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7fe1d4fcee80>, trust_remote_code=False, seed=4230002, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=3000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=0.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in3000-rate0.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-4b34c707-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=186) INFO 12-28 18:53:29 [utils.py:88] Sampling input_len from [3000, 3000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 0.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<13:23,  6.75s/it]  2%|▏         | 2/120 [00:11<10:33,  5.37s/it]  2%|▎         | 3/120 [00:11<06:10,  3.17s/it]  3%|▎         | 4/120 [00:12<04:16,  2.21s/it]  4%|▍         | 5/120 [00:14<03:52,  2.02s/it]  5%|▌         | 6/120 [00:17<04:40,  2.46s/it]  6%|▌         | 7/120 [00:19<04:04,  2.17s/it]  8%|▊         | 9/120 [00:19<02:21,  1.27s/it]  8%|▊         | 10/120 [00:23<03:27,  1.89s/it]  9%|▉         | 11/120 [00:29<05:29,  3.02s/it] 10%|█         | 12/120 [00:31<05:03,  2.81s/it] 11%|█         | 13/120 [00:31<03:41,  2.07s/it] 12%|█▏        | 14/120 [00:32<02:52,  1.63s/it] 12%|█▎        | 15/120 [00:33<02:27,  1.40s/it] 13%|█▎        | 16/120 [00:34<02:28,  1.42s/it] 14%|█▍        | 17/120 [00:35<02:13,  1.30s/it] 15%|█▌        | 18/120 [00:39<03:39,  2.15s/it] 16%|█▌        | 19/120 [00:41<03:33,  2.11s/it] 17%|█▋        | 20/120 [00:43<03:15,  1.96s/it] 18%|█▊        | 21/120 [00:49<05:03,  3.06s/it] 18%|█▊        | 22/120 [00:49<03:44,  2.30s/it] 19%|█▉        | 23/120 [00:51<03:24,  2.11s/it] 20%|██        | 24/120 [00:52<02:43,  1.70s/it] 21%|██        | 25/120 [00:52<02:03,  1.30s/it] 22%|██▏       | 26/120 [00:52<01:39,  1.06s/it] 22%|██▎       | 27/120 [00:58<03:51,  2.49s/it] 23%|██▎       | 28/120 [01:01<03:59,  2.60s/it] 25%|██▌       | 30/120 [01:06<03:42,  2.47s/it] 26%|██▌       | 31/120 [01:10<04:14,  2.86s/it] 27%|██▋       | 32/120 [01:11<03:22,  2.30s/it] 28%|██▊       | 33/120 [01:12<02:49,  1.94s/it] 28%|██▊       | 34/120 [01:13<02:39,  1.85s/it] 29%|██▉       | 35/120 [01:15<02:46,  1.96s/it] 30%|███       | 36/120 [01:16<02:09,  1.54s/it] 31%|███       | 37/120 [01:17<01:49,  1.32s/it] 32%|███▏      | 38/120 [01:21<03:06,  2.28s/it] 32%|███▎      | 39/120 [01:24<03:19,  2.46s/it] 34%|███▍      | 41/120 [01:26<02:26,  1.85s/it] 35%|███▌      | 42/120 [01:28<02:12,  1.70s/it] 36%|███▌      | 43/120 [01:29<02:09,  1.68s/it] 37%|███▋      | 44/120 [01:30<01:49,  1.44s/it] 38%|███▊      | 45/120 [01:32<01:51,  1.49s/it] 38%|███▊      | 46/120 [01:38<03:26,  2.79s/it] 39%|███▉      | 47/120 [01:39<02:47,  2.29s/it] 40%|████      | 48/120 [01:40<02:22,  1.98s/it] 41%|████      | 49/120 [01:42<02:22,  2.00s/it] 42%|████▎     | 51/120 [01:45<02:07,  1.85s/it] 44%|████▍     | 53/120 [01:51<02:25,  2.17s/it] 45%|████▌     | 54/120 [01:56<03:02,  2.77s/it] 46%|████▌     | 55/120 [01:59<03:07,  2.89s/it] 48%|████▊     | 57/120 [02:01<02:18,  2.19s/it] 48%|████▊     | 58/120 [02:03<02:09,  2.08s/it] 49%|████▉     | 59/120 [02:05<01:59,  1.95s/it] 50%|█████     | 60/120 [02:07<01:58,  1.97s/it] 52%|█████▏    | 62/120 [02:08<01:27,  1.50s/it] 52%|█████▎    | 63/120 [02:11<01:38,  1.74s/it] 53%|█████▎    | 64/120 [02:12<01:34,  1.69s/it] 54%|█████▍    | 65/120 [02:15<01:46,  1.94s/it] 55%|█████▌    | 66/120 [02:18<01:58,  2.19s/it] 57%|█████▋    | 68/120 [02:20<01:27,  1.69s/it] 57%|█████▊    | 69/120 [02:26<02:19,  2.73s/it] 58%|█████▊    | 70/120 [02:27<01:56,  2.32s/it] 59%|█████▉    | 71/120 [02:31<02:09,  2.64s/it] 60%|██████    | 72/120 [02:32<01:48,  2.26s/it] 61%|██████    | 73/120 [02:37<02:25,  3.11s/it] 62%|██████▏   | 74/120 [02:40<02:19,  3.03s/it] 62%|██████▎   | 75/120 [02:41<01:51,  2.47s/it] 63%|██████▎   | 76/120 [02:44<01:51,  2.54s/it] 64%|██████▍   | 77/120 [02:47<01:52,  2.61s/it] 65%|██████▌   | 78/120 [02:48<01:35,  2.27s/it] 66%|██████▌   | 79/120 [02:49<01:15,  1.83s/it] 67%|██████▋   | 80/120 [02:51<01:16,  1.91s/it] 68%|██████▊   | 81/120 [02:52<01:01,  1.59s/it] 68%|██████▊   | 82/120 [02:56<01:29,  2.37s/it] 69%|██████▉   | 83/120 [02:58<01:27,  2.36s/it] 70%|███████   | 84/120 [02:59<01:12,  2.01s/it] 71%|███████   | 85/120 [03:00<00:58,  1.66s/it] 72%|███████▎  | 87/120 [03:07<01:17,  2.34s/it] 73%|███████▎  | 88/120 [03:07<01:02,  1.95s/it] 74%|███████▍  | 89/120 [03:09<00:56,  1.82s/it] 75%|███████▌  | 90/120 [03:12<01:05,  2.18s/it] 76%|███████▌  | 91/120 [03:14<01:05,  2.25s/it] 77%|███████▋  | 92/120 [03:17<01:02,  2.22s/it] 78%|███████▊  | 93/120 [03:19<01:05,  2.41s/it] 78%|███████▊  | 94/120 [03:22<01:03,  2.44s/it] 80%|████████  | 96/120 [03:24<00:43,  1.82s/it] 81%|████████  | 97/120 [03:25<00:37,  1.63s/it] 82%|████████▏ | 98/120 [03:27<00:35,  1.61s/it] 82%|████████▎ | 99/120 [03:30<00:45,  2.15s/it] 83%|████████▎ | 100/120 [03:32<00:42,  2.13s/it] 84%|████████▍ | 101/120 [03:33<00:30,  1.59s/it] 85%|████████▌ | 102/120 [03:34<00:28,  1.57s/it] 88%|████████▊ | 105/120 [03:39<00:23,  1.54s/it] 89%|████████▉ | 107/120 [03:40<00:15,  1.21s/it] 90%|█████████ | 108/120 [03:41<00:15,  1.30s/it] 91%|█████████ | 109/120 [03:45<00:19,  1.76s/it] 92%|█████████▏| 110/120 [03:46<00:16,  1.63s/it] 93%|█████████▎| 112/120 [03:49<00:11,  1.46s/it] 94%|█████████▍| 113/120 [03:51<00:12,  1.79s/it] 95%|█████████▌| 114/120 [03:54<00:11,  1.87s/it] 96%|█████████▌| 115/120 [03:56<00:10,  2.03s/it] 97%|█████████▋| 116/120 [03:58<00:08,  2.08s/it] 98%|█████████▊| 117/120 [03:59<00:05,  1.79s/it] 98%|█████████▊| 118/120 [04:05<00:05,  2.81s/it] 99%|█████████▉| 119/120 [04:06<00:02,  2.26s/it]100%|██████████| 120/120 [04:06<00:00,  1.65s/it]100%|██████████| 120/120 [04:06<00:00,  2.05s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           0.50      
+Benchmark duration (s):                  246.26    
+Total input tokens:                      360000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              0.49      
+Output token throughput (tok/s):         124.75    
+Peak output token throughput (tok/s):    270.00    
+Peak concurrent requests:                7.00      
+Total token throughput (tok/s):          1586.60   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          784.46    
+Median TTFT (ms):                        729.75    
+P50 TTFT (ms):                           729.75    
+P90 TTFT (ms):                           1027.91   
+P99 TTFT (ms):                           1264.12   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          21.57     
+Median TPOT (ms):                        21.64     
+P50 TPOT (ms):                           21.64     
+P90 TPOT (ms):                           21.81     
+P99 TPOT (ms):                           22.03     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           21.57     
+Median ITL (ms):                         21.61     
+P50 ITL (ms):                            21.61     
+P90 ITL (ms):                            22.35     
+P99 ITL (ms):                            25.80     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          6284.48   
+Median E2EL (ms):                        6250.04   
+P50 E2EL (ms):                           6250.04   
+P90 E2EL (ms):                           6565.42   
+P99 E2EL (ms):                           6865.90   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "_own_sources"
+ - leaked function "checkpoint"
+ - leaked function "appender"
+ - leaked function "fetchdf"
+ - leaked function "filesystem_is_registered"
+ - leaked function "fetchall"
+ - leaked function "remove_function"
+ - leaked function "disable_profiling"
+ - leaked function "install_extension"
+ - leaked function ""
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 0.5, "completed": 120, "failed": 0, "request_throughput": 0.4872852963268494, "output_throughput": 124.74503585967345, "median_ttft_ms": 729.7503009995125, "p90_ttft_ms": 1027.9127620993677, "p99_ttft_ms": 1264.1154143399037, "mean_tpot_ms": 21.56870726441162, "p99_tpot_ms": 22.032841007216582, "mean_itl_ms": 21.570822050887198, "median_itl_ms": 21.61098099895753, "p90_itl_ms": 22.347072799311718, "p99_itl_ms": 25.803152361113465, "input_len": 3000, "output_len": 256}
+
+######## qwen-disaggregated: input=3000 tokens @ 1 req/s ########
+W1228 18:57:55.135000 221 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 18:58:04,280 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 18:58:04,280 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 18:58:04,282 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f53ca4d2e80>, trust_remote_code=False, seed=4230004, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=3000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=1.0, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in3000-rate1.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-def4dd59-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=221) INFO 12-28 18:58:05 [utils.py:88] Sampling input_len from [3000, 3000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 1.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<13:45,  6.93s/it]  2%|▏         | 2/120 [00:08<07:16,  3.70s/it]  4%|▍         | 5/120 [00:09<02:32,  1.33s/it]  5%|▌         | 6/120 [00:10<02:07,  1.12s/it]  7%|▋         | 8/120 [00:12<02:04,  1.11s/it]  8%|▊         | 9/120 [00:14<02:27,  1.33s/it]  8%|▊         | 10/120 [00:14<01:53,  1.03s/it]  9%|▉         | 11/120 [00:15<01:48,  1.00it/s] 10%|█         | 12/120 [00:15<01:27,  1.24it/s] 11%|█         | 13/120 [00:16<01:22,  1.29it/s] 12%|█▏        | 14/120 [00:17<01:23,  1.28it/s] 12%|█▎        | 15/120 [00:19<02:02,  1.17s/it] 14%|█▍        | 17/120 [00:20<01:35,  1.07it/s] 15%|█▌        | 18/120 [00:23<02:23,  1.41s/it] 16%|█▌        | 19/120 [00:24<02:03,  1.22s/it] 17%|█▋        | 20/120 [00:24<01:48,  1.09s/it] 18%|█▊        | 21/120 [00:25<01:26,  1.14it/s] 18%|█▊        | 22/120 [00:27<01:55,  1.18s/it] 19%|█▉        | 23/120 [00:27<01:46,  1.10s/it] 20%|██        | 24/120 [00:28<01:23,  1.15it/s] 22%|██▏       | 26/120 [00:30<01:29,  1.05it/s] 22%|██▎       | 27/120 [00:30<01:19,  1.17it/s] 23%|██▎       | 28/120 [00:31<01:14,  1.24it/s] 24%|██▍       | 29/120 [00:32<01:11,  1.27it/s] 26%|██▌       | 31/120 [00:32<00:48,  1.84it/s] 27%|██▋       | 32/120 [00:33<00:48,  1.83it/s] 28%|██▊       | 34/120 [00:34<00:45,  1.90it/s] 29%|██▉       | 35/120 [00:34<00:43,  1.96it/s] 30%|███       | 36/120 [00:35<00:50,  1.67it/s] 31%|███       | 37/120 [00:35<00:39,  2.09it/s] 32%|███▏      | 38/120 [00:37<01:13,  1.11it/s] 32%|███▎      | 39/120 [00:39<01:29,  1.10s/it] 33%|███▎      | 40/120 [00:40<01:34,  1.18s/it] 34%|███▍      | 41/120 [00:41<01:14,  1.06it/s] 35%|███▌      | 42/120 [00:41<01:03,  1.23it/s] 36%|███▌      | 43/120 [00:42<00:59,  1.30it/s] 37%|███▋      | 44/120 [00:43<01:02,  1.21it/s] 38%|███▊      | 45/120 [00:44<01:15,  1.00s/it] 38%|███▊      | 46/120 [00:47<02:00,  1.63s/it] 39%|███▉      | 47/120 [00:48<01:44,  1.44s/it] 40%|████      | 48/120 [00:50<01:37,  1.35s/it] 41%|████      | 49/120 [00:50<01:20,  1.13s/it] 42%|████▏     | 50/120 [00:51<01:05,  1.07it/s] 42%|████▎     | 51/120 [00:52<01:11,  1.03s/it] 43%|████▎     | 52/120 [00:52<00:51,  1.32it/s] 44%|████▍     | 53/120 [00:55<01:27,  1.30s/it] 45%|████▌     | 54/120 [00:56<01:34,  1.44s/it] 46%|████▌     | 55/120 [00:57<01:14,  1.15s/it] 47%|████▋     | 56/120 [00:58<01:08,  1.07s/it] 48%|████▊     | 57/120 [01:00<01:22,  1.31s/it] 48%|████▊     | 58/120 [01:00<01:03,  1.02s/it] 49%|████▉     | 59/120 [01:01<01:03,  1.04s/it] 50%|█████     | 60/120 [01:02<00:56,  1.06it/s] 51%|█████     | 61/120 [01:04<01:11,  1.21s/it] 52%|█████▏    | 62/120 [01:04<01:03,  1.10s/it] 52%|█████▎    | 63/120 [01:08<01:42,  1.79s/it] 53%|█████▎    | 64/120 [01:08<01:16,  1.36s/it] 54%|█████▍    | 65/120 [01:09<01:00,  1.09s/it] 55%|█████▌    | 66/120 [01:09<00:47,  1.15it/s] 56%|█████▌    | 67/120 [01:10<00:55,  1.04s/it] 57%|█████▋    | 68/120 [01:11<00:48,  1.08it/s] 57%|█████▊    | 69/120 [01:12<00:49,  1.03it/s] 58%|█████▊    | 70/120 [01:12<00:39,  1.27it/s] 59%|█████▉    | 71/120 [01:14<00:43,  1.12it/s] 60%|██████    | 72/120 [01:14<00:40,  1.19it/s] 61%|██████    | 73/120 [01:16<00:46,  1.01it/s] 62%|██████▏   | 74/120 [01:17<00:51,  1.13s/it] 62%|██████▎   | 75/120 [01:19<00:55,  1.23s/it] 64%|██████▍   | 77/120 [01:21<00:55,  1.29s/it] 66%|██████▌   | 79/120 [01:24<00:55,  1.35s/it] 67%|██████▋   | 80/120 [01:25<00:49,  1.24s/it] 68%|██████▊   | 81/120 [01:26<00:48,  1.23s/it] 68%|██████▊   | 82/120 [01:29<01:04,  1.70s/it] 69%|██████▉   | 83/120 [01:31<00:58,  1.59s/it] 70%|███████   | 84/120 [01:32<00:57,  1.59s/it] 71%|███████   | 85/120 [01:33<00:49,  1.41s/it] 72%|███████▎  | 87/120 [01:35<00:41,  1.26s/it] 73%|███████▎  | 88/120 [01:37<00:40,  1.28s/it] 76%|███████▌  | 91/120 [01:37<00:21,  1.33it/s] 78%|███████▊  | 93/120 [01:40<00:23,  1.17it/s] 78%|███████▊  | 94/120 [01:40<00:18,  1.39it/s] 80%|████████  | 96/120 [01:44<00:30,  1.29s/it] 81%|████████  | 97/120 [01:47<00:34,  1.50s/it] 82%|████████▏ | 98/120 [01:50<00:39,  1.79s/it] 82%|████████▎ | 99/120 [01:52<00:40,  1.94s/it] 83%|████████▎ | 100/120 [01:52<00:29,  1.47s/it] 84%|████████▍ | 101/120 [01:52<00:21,  1.15s/it] 86%|████████▌ | 103/120 [01:55<00:20,  1.21s/it] 87%|████████▋ | 104/120 [01:55<00:15,  1.03it/s] 88%|████████▊ | 106/120 [01:55<00:09,  1.55it/s] 89%|████████▉ | 107/120 [01:57<00:10,  1.19it/s] 90%|█████████ | 108/120 [01:58<00:11,  1.03it/s] 91%|█████████ | 109/120 [02:00<00:11,  1.03s/it] 92%|█████████▏| 110/120 [02:01<00:12,  1.29s/it] 92%|█████████▎| 111/120 [02:03<00:10,  1.22s/it] 93%|█████████▎| 112/120 [02:03<00:07,  1.03it/s] 94%|█████████▍| 113/120 [02:03<00:05,  1.23it/s] 96%|█████████▌| 115/120 [02:03<00:02,  2.06it/s] 98%|█████████▊| 118/120 [02:05<00:01,  1.85it/s] 99%|█████████▉| 119/120 [02:06<00:00,  1.69it/s]100%|██████████| 120/120 [02:06<00:00,  1.05s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           1.00      
+Benchmark duration (s):                  126.58    
+Total input tokens:                      360000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              0.95      
+Output token throughput (tok/s):         242.69    
+Peak output token throughput (tok/s):    470.00    
+Peak concurrent requests:                13.00     
+Total token throughput (tok/s):          3086.72   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          904.74    
+Median TTFT (ms):                        722.01    
+P50 TTFT (ms):                           722.01    
+P90 TTFT (ms):                           1333.25   
+P99 TTFT (ms):                           2156.31   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          22.28     
+Median TPOT (ms):                        22.21     
+P50 TPOT (ms):                           22.21     
+P90 TPOT (ms):                           23.13     
+P99 TPOT (ms):                           23.33     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           22.28     
+Median ITL (ms):                         22.18     
+P50 ITL (ms):                            22.18     
+P90 ITL (ms):                            23.80     
+P99 ITL (ms):                            27.70     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          6586.21   
+Median E2EL (ms):                        6407.15   
+P50 E2EL (ms):                           6407.15   
+P90 E2EL (ms):                           7027.78   
+P99 E2EL (ms):                           8063.57   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "query_appender"
+ - leaked function "checkpoint"
+ - leaked function "row_type"
+ - leaked function "_check_text"
+ - leaked function "__hash__"
+ - leaked function "tf"
+ - leaked function "create_function"
+ - leaked function "_catalog_version"
+ - leaked function "sqltype"
+ - leaked function ""
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 1.0, "completed": 120, "failed": 0, "request_throughput": 0.9480111476031712, "output_throughput": 242.69085378641182, "median_ttft_ms": 722.0137204994899, "p90_ttft_ms": 1333.2477271002062, "p99_ttft_ms": 2156.3096817894257, "mean_tpot_ms": 22.280268683104797, "p99_tpot_ms": 23.334232061332184, "mean_itl_ms": 22.280268683104794, "median_itl_ms": 22.17521249986021, "p90_itl_ms": 23.80322529897967, "p99_itl_ms": 27.70123133954257, "input_len": 3000, "output_len": 256}
+
+######## qwen-disaggregated: input=3000 tokens @ 1.5 req/s ########
+W1228 19:00:31.456000 257 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:00:40,458 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:00:40,458 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:00:40,460 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f6d266331a0>, trust_remote_code=False, seed=4230006, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=3000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=1.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in3000-rate1.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-fd9596ed-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=257) INFO 12-28 19:00:41 [utils.py:88] Sampling input_len from [3000, 3000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 1.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<12:15,  6.18s/it]  2%|▏         | 2/120 [00:06<05:41,  2.90s/it]  2%|▎         | 3/120 [00:10<06:02,  3.10s/it]  4%|▍         | 5/120 [00:11<03:20,  1.75s/it]  5%|▌         | 6/120 [00:11<02:29,  1.31s/it]  7%|▋         | 8/120 [00:13<02:03,  1.11s/it]  8%|▊         | 9/120 [00:14<01:53,  1.02s/it]  8%|▊         | 10/120 [00:14<01:35,  1.16it/s]  9%|▉         | 11/120 [00:15<01:43,  1.05it/s] 11%|█         | 13/120 [00:17<01:31,  1.18it/s] 12%|█▏        | 14/120 [00:18<01:28,  1.20it/s] 12%|█▎        | 15/120 [00:18<01:12,  1.46it/s] 13%|█▎        | 16/120 [00:19<01:28,  1.17it/s] 14%|█▍        | 17/120 [00:19<01:07,  1.54it/s] 16%|█▌        | 19/120 [00:21<01:19,  1.27it/s] 17%|█▋        | 20/120 [00:22<01:09,  1.45it/s] 18%|█▊        | 21/120 [00:23<01:28,  1.12it/s] 18%|█▊        | 22/120 [00:24<01:23,  1.18it/s] 19%|█▉        | 23/120 [00:24<01:09,  1.40it/s] 20%|██        | 24/120 [00:26<01:31,  1.05it/s] 21%|██        | 25/120 [00:27<01:30,  1.05it/s] 22%|██▏       | 26/120 [00:28<01:27,  1.07it/s] 23%|██▎       | 28/120 [00:28<00:55,  1.65it/s] 24%|██▍       | 29/120 [00:29<00:58,  1.55it/s] 26%|██▌       | 31/120 [00:30<00:51,  1.74it/s] 27%|██▋       | 32/120 [00:31<01:00,  1.46it/s] 28%|██▊       | 33/120 [00:31<00:52,  1.66it/s] 29%|██▉       | 35/120 [00:32<00:48,  1.75it/s] 32%|███▏      | 38/120 [00:33<00:35,  2.30it/s] 32%|███▎      | 39/120 [00:35<00:54,  1.49it/s] 33%|███▎      | 40/120 [00:35<00:48,  1.66it/s] 34%|███▍      | 41/120 [00:36<00:53,  1.46it/s] 35%|███▌      | 42/120 [00:37<00:59,  1.30it/s] 37%|███▋      | 44/120 [00:38<00:46,  1.64it/s] 38%|███▊      | 45/120 [00:39<00:50,  1.48it/s] 38%|███▊      | 46/120 [00:39<00:41,  1.77it/s] 40%|████      | 48/120 [00:40<00:39,  1.81it/s] 41%|████      | 49/120 [00:41<00:41,  1.71it/s] 42%|████▏     | 50/120 [00:41<00:42,  1.64it/s] 42%|████▎     | 51/120 [00:42<00:45,  1.51it/s] 43%|████▎     | 52/120 [00:44<01:00,  1.12it/s] 45%|████▌     | 54/120 [00:46<01:05,  1.00it/s] 47%|████▋     | 56/120 [00:48<01:03,  1.02it/s] 48%|████▊     | 57/120 [00:49<01:00,  1.04it/s] 49%|████▉     | 59/120 [00:52<01:16,  1.26s/it] 51%|█████     | 61/120 [00:53<00:57,  1.03it/s] 52%|█████▎    | 63/120 [00:54<00:48,  1.18it/s] 54%|█████▍    | 65/120 [00:55<00:35,  1.56it/s] 55%|█████▌    | 66/120 [00:55<00:33,  1.63it/s] 56%|█████▌    | 67/120 [00:56<00:33,  1.56it/s] 57%|█████▋    | 68/120 [00:58<00:47,  1.09it/s] 57%|█████▊    | 69/120 [00:59<00:44,  1.15it/s] 58%|█████▊    | 70/120 [01:00<00:47,  1.05it/s] 59%|█████▉    | 71/120 [01:00<00:40,  1.22it/s] 60%|██████    | 72/120 [01:01<00:34,  1.39it/s] 61%|██████    | 73/120 [01:02<00:45,  1.04it/s] 62%|██████▏   | 74/120 [01:03<00:39,  1.15it/s] 63%|██████▎   | 76/120 [01:03<00:26,  1.67it/s] 64%|██████▍   | 77/120 [01:04<00:23,  1.83it/s] 65%|██████▌   | 78/120 [01:04<00:18,  2.28it/s] 66%|██████▌   | 79/120 [01:04<00:15,  2.65it/s] 68%|██████▊   | 81/120 [01:06<00:23,  1.64it/s] 68%|██████▊   | 82/120 [01:07<00:29,  1.31it/s] 69%|██████▉   | 83/120 [01:07<00:23,  1.59it/s] 71%|███████   | 85/120 [01:08<00:20,  1.74it/s] 72%|███████▏  | 86/120 [01:09<00:22,  1.53it/s] 72%|███████▎  | 87/120 [01:10<00:19,  1.68it/s] 73%|███████▎  | 88/120 [01:10<00:18,  1.75it/s] 74%|███████▍  | 89/120 [01:11<00:20,  1.51it/s] 75%|███████▌  | 90/120 [01:11<00:16,  1.85it/s] 76%|███████▌  | 91/120 [01:12<00:13,  2.20it/s] 80%|████████  | 96/120 [01:13<00:06,  3.50it/s] 82%|████████▏ | 98/120 [01:13<00:05,  3.81it/s] 83%|████████▎ | 100/120 [01:15<00:09,  2.19it/s] 85%|████████▌ | 102/120 [01:16<00:07,  2.31it/s] 86%|████████▌ | 103/120 [01:16<00:06,  2.54it/s] 88%|████████▊ | 105/120 [01:19<00:11,  1.32it/s] 88%|████████▊ | 106/120 [01:20<00:10,  1.32it/s] 89%|████████▉ | 107/120 [01:21<00:10,  1.18it/s] 90%|█████████ | 108/120 [01:21<00:09,  1.33it/s] 92%|█████████▎| 111/120 [01:23<00:05,  1.68it/s] 93%|█████████▎| 112/120 [01:23<00:04,  1.76it/s] 96%|█████████▌| 115/120 [01:24<00:02,  2.09it/s] 97%|█████████▋| 116/120 [01:25<00:02,  1.64it/s] 98%|█████████▊| 117/120 [01:26<00:01,  1.68it/s] 99%|█████████▉| 119/120 [01:26<00:00,  2.37it/s]100%|██████████| 120/120 [01:26<00:00,  1.38it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           1.50      
+Benchmark duration (s):                  86.69     
+Total input tokens:                      360000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              1.38      
+Output token throughput (tok/s):         354.35    
+Peak output token throughput (tok/s):    628.00    
+Peak concurrent requests:                22.00     
+Total token throughput (tok/s):          4506.84   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1155.01   
+Median TTFT (ms):                        1058.52   
+P50 TTFT (ms):                           1058.52   
+P90 TTFT (ms):                           1766.46   
+P99 TTFT (ms):                           2926.45   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          23.15     
+Median TPOT (ms):                        23.07     
+P50 TPOT (ms):                           23.07     
+P90 TPOT (ms):                           24.52     
+P99 TPOT (ms):                           25.01     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           23.15     
+Median ITL (ms):                         23.04     
+P50 ITL (ms):                            23.04     
+P90 ITL (ms):                            25.09     
+P99 ITL (ms):                            29.54     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          7057.20   
+Median E2EL (ms):                        6836.68   
+P50 E2EL (ms):                           6836.68   
+P90 E2EL (ms):                           7778.59   
+P99 E2EL (ms):                           9303.51   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "_statement_count"
+ - leaked function "register"
+ - leaked function "__eq__"
+ - leaked function "string_type"
+ - leaked function "executemany"
+ - leaked function "arrow_table"
+ - leaked function "__exit__"
+ - leaked function "fetch_df_chunk"
+ - leaked function "fetchdf"
+ - leaked function "__enter__"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 1.5, "completed": 120, "failed": 0, "request_throughput": 1.3841647908017174, "output_throughput": 354.34618644523965, "median_ttft_ms": 1058.5233490000974, "p90_ttft_ms": 1766.4621595004064, "p99_ttft_ms": 2926.4502124814862, "mean_tpot_ms": 23.145837881404994, "p99_tpot_ms": 25.01085293466688, "mean_itl_ms": 23.145837881404994, "median_itl_ms": 23.043213500386628, "p90_itl_ms": 25.085768799908692, "p99_itl_ms": 29.542090369268358, "input_len": 3000, "output_len": 256}
+
+######## qwen-disaggregated: input=3000 tokens @ 2 req/s ########
+W1228 19:02:27.951000 293 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:02:37,248 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:02:37,248 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:02:37,250 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f53a0cc31a0>, trust_remote_code=False, seed=4230008, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=3000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=2.0, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in3000-rate2.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-7ef0f901-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=293) INFO 12-28 19:02:38 [utils.py:88] Sampling input_len from [3000, 3000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 2.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<13:47,  6.95s/it]  2%|▏         | 2/120 [00:08<07:34,  3.85s/it]  2%|▎         | 3/120 [00:08<04:13,  2.17s/it]  4%|▍         | 5/120 [00:09<02:14,  1.17s/it]  6%|▌         | 7/120 [00:11<02:05,  1.11s/it]  7%|▋         | 8/120 [00:12<02:03,  1.11s/it]  8%|▊         | 9/120 [00:13<01:57,  1.06s/it]  8%|▊         | 10/120 [00:14<01:41,  1.09it/s] 10%|█         | 12/120 [00:14<01:07,  1.61it/s] 11%|█         | 13/120 [00:15<00:59,  1.80it/s] 12%|█▏        | 14/120 [00:15<00:54,  1.95it/s] 13%|█▎        | 16/120 [00:15<00:40,  2.54it/s] 16%|█▌        | 19/120 [00:16<00:27,  3.66it/s] 17%|█▋        | 20/120 [00:16<00:33,  2.98it/s] 18%|█▊        | 21/120 [00:17<00:40,  2.46it/s] 18%|█▊        | 22/120 [00:17<00:39,  2.46it/s] 19%|█▉        | 23/120 [00:19<01:15,  1.28it/s] 20%|██        | 24/120 [00:20<01:02,  1.53it/s] 22%|██▏       | 26/120 [00:20<00:41,  2.29it/s] 22%|██▎       | 27/120 [00:21<00:45,  2.03it/s] 23%|██▎       | 28/120 [00:23<01:17,  1.18it/s] 25%|██▌       | 30/120 [00:23<00:51,  1.76it/s] 27%|██▋       | 32/120 [00:23<00:33,  2.64it/s] 28%|██▊       | 33/120 [00:24<00:40,  2.12it/s] 28%|██▊       | 34/120 [00:25<00:48,  1.77it/s] 29%|██▉       | 35/120 [00:25<00:44,  1.90it/s] 32%|███▏      | 38/120 [00:25<00:24,  3.30it/s] 33%|███▎      | 40/120 [00:26<00:29,  2.68it/s] 34%|███▍      | 41/120 [00:27<00:25,  3.09it/s] 35%|███▌      | 42/120 [00:27<00:33,  2.35it/s] 36%|███▌      | 43/120 [00:28<00:45,  1.71it/s] 37%|███▋      | 44/120 [00:29<00:39,  1.92it/s] 38%|███▊      | 45/120 [00:29<00:41,  1.82it/s] 38%|███▊      | 46/120 [00:30<00:40,  1.81it/s] 40%|████      | 48/120 [00:31<00:31,  2.32it/s] 41%|████      | 49/120 [00:32<00:42,  1.67it/s] 42%|████▏     | 50/120 [00:32<00:38,  1.82it/s] 42%|████▎     | 51/120 [00:32<00:33,  2.04it/s] 44%|████▍     | 53/120 [00:34<00:45,  1.47it/s] 45%|████▌     | 54/120 [00:34<00:36,  1.81it/s] 47%|████▋     | 56/120 [00:36<00:45,  1.40it/s] 48%|████▊     | 57/120 [00:37<00:41,  1.51it/s] 48%|████▊     | 58/120 [00:38<00:48,  1.28it/s] 50%|█████     | 60/120 [00:38<00:32,  1.84it/s] 51%|█████     | 61/120 [00:39<00:32,  1.81it/s] 52%|█████▎    | 63/120 [00:39<00:20,  2.73it/s] 53%|█████▎    | 64/120 [00:39<00:18,  3.02it/s] 54%|█████▍    | 65/120 [00:41<00:37,  1.47it/s] 55%|█████▌    | 66/120 [00:42<00:45,  1.19it/s] 56%|█████▌    | 67/120 [00:43<00:41,  1.29it/s] 57%|█████▋    | 68/120 [00:44<00:40,  1.30it/s] 57%|█████▊    | 69/120 [00:44<00:36,  1.40it/s] 58%|█████▊    | 70/120 [00:46<00:42,  1.18it/s] 59%|█████▉    | 71/120 [00:46<00:37,  1.31it/s] 61%|██████    | 73/120 [00:47<00:24,  1.94it/s] 62%|██████▏   | 74/120 [00:47<00:21,  2.18it/s] 63%|██████▎   | 76/120 [00:47<00:16,  2.61it/s] 65%|██████▌   | 78/120 [00:48<00:15,  2.64it/s] 66%|██████▌   | 79/120 [00:48<00:15,  2.64it/s] 69%|██████▉   | 83/120 [00:49<00:08,  4.20it/s] 70%|███████   | 84/120 [00:50<00:10,  3.33it/s] 71%|███████   | 85/120 [00:50<00:09,  3.70it/s] 72%|███████▎  | 87/120 [00:50<00:09,  3.41it/s] 73%|███████▎  | 88/120 [00:51<00:08,  3.78it/s] 74%|███████▍  | 89/120 [00:51<00:12,  2.52it/s] 75%|███████▌  | 90/120 [00:52<00:11,  2.55it/s] 76%|███████▌  | 91/120 [00:52<00:13,  2.23it/s] 77%|███████▋  | 92/120 [00:53<00:14,  1.93it/s] 78%|███████▊  | 93/120 [00:53<00:11,  2.33it/s] 78%|███████▊  | 94/120 [00:54<00:11,  2.31it/s] 79%|███████▉  | 95/120 [00:54<00:09,  2.70it/s] 83%|████████▎ | 100/120 [00:54<00:03,  6.44it/s] 84%|████████▍ | 101/120 [00:56<00:06,  2.72it/s] 85%|████████▌ | 102/120 [00:56<00:05,  3.04it/s] 86%|████████▌ | 103/120 [00:56<00:06,  2.59it/s] 87%|████████▋ | 104/120 [00:57<00:07,  2.20it/s] 88%|████████▊ | 105/120 [00:58<00:08,  1.68it/s] 88%|████████▊ | 106/120 [00:58<00:06,  2.13it/s] 90%|█████████ | 108/120 [00:59<00:04,  2.68it/s] 91%|█████████ | 109/120 [01:00<00:06,  1.66it/s] 92%|█████████▏| 110/120 [01:01<00:06,  1.48it/s] 93%|█████████▎| 112/120 [01:03<00:06,  1.21it/s] 94%|█████████▍| 113/120 [01:03<00:05,  1.38it/s] 95%|█████████▌| 114/120 [01:04<00:04,  1.34it/s] 96%|█████████▌| 115/120 [01:05<00:03,  1.50it/s] 97%|█████████▋| 116/120 [01:05<00:02,  1.63it/s] 99%|█████████▉| 119/120 [01:06<00:00,  2.74it/s]100%|██████████| 120/120 [01:06<00:00,  2.80it/s]100%|██████████| 120/120 [01:06<00:00,  1.81it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           2.00      
+Benchmark duration (s):                  66.47     
+Total input tokens:                      360000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              1.81      
+Output token throughput (tok/s):         462.19    
+Peak output token throughput (tok/s):    776.00    
+Peak concurrent requests:                30.00     
+Total token throughput (tok/s):          5878.43   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1417.24   
+Median TTFT (ms):                        1245.31   
+P50 TTFT (ms):                           1245.31   
+P90 TTFT (ms):                           2514.15   
+P99 TTFT (ms):                           2895.44   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          24.78     
+Median TPOT (ms):                        24.06     
+P50 TPOT (ms):                           24.06     
+P90 TPOT (ms):                           28.19     
+P99 TPOT (ms):                           28.98     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           24.78     
+Median ITL (ms):                         24.02     
+P50 ITL (ms):                            24.02     
+P90 ITL (ms):                            29.06     
+P99 ITL (ms):                            32.46     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          7737.25   
+Median E2EL (ms):                        7394.67   
+P50 E2EL (ms):                           7394.67   
+P90 E2EL (ms):                           9412.98   
+P99 E2EL (ms):                           9804.99   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "disable_profiling"
+ - leaked function ""
+ - leaked function "list_type"
+ - leaked function "df"
+ - leaked function "arrow_table"
+ - leaked function ""
+ - leaked function "array_type"
+ - leaked function "fetchmany"
+ - leaked function "fetchnumpy"
+ - leaked function "fetchall"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 2.0, "completed": 120, "failed": 0, "request_throughput": 1.8054160391495615, "output_throughput": 462.18650602228774, "median_ttft_ms": 1245.3120465006577, "p90_ttft_ms": 2514.149502099281, "p99_ttft_ms": 2895.4393428303592, "mean_tpot_ms": 24.78435678532721, "p99_tpot_ms": 28.98394448043444, "mean_itl_ms": 24.784356785327212, "median_itl_ms": 24.02419000009104, "p90_itl_ms": 29.055922100451426, "p99_itl_ms": 32.463164409764396, "input_len": 3000, "output_len": 256}
+
+######## qwen-disaggregated: input=3000 tokens @ 2.5 req/s ########
+W1228 19:04:05.649000 330 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:04:15,241 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:04:15,241 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:04:15,243 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7ff1d9e671a0>, trust_remote_code=False, seed=4230010, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=3000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=2.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in3000-rate2.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-43f16c72-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=330) INFO 12-28 19:04:16 [utils.py:88] Sampling input_len from [3000, 3000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 2.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<13:42,  6.91s/it]  2%|▏         | 2/120 [00:07<05:51,  2.98s/it]  3%|▎         | 4/120 [00:07<02:30,  1.29s/it]  4%|▍         | 5/120 [00:08<02:20,  1.22s/it]  5%|▌         | 6/120 [00:11<03:14,  1.70s/it]  6%|▌         | 7/120 [00:11<02:23,  1.27s/it]  8%|▊         | 9/120 [00:12<01:30,  1.22it/s]  8%|▊         | 10/120 [00:13<01:35,  1.16it/s] 10%|█         | 12/120 [00:14<01:08,  1.58it/s] 11%|█         | 13/120 [00:15<01:26,  1.24it/s] 12%|█▏        | 14/120 [00:15<01:17,  1.37it/s] 12%|█▎        | 15/120 [00:16<01:17,  1.36it/s] 13%|█▎        | 16/120 [00:17<01:04,  1.62it/s] 16%|█▌        | 19/120 [00:17<00:32,  3.13it/s] 18%|█▊        | 21/120 [00:19<00:54,  1.82it/s] 18%|█▊        | 22/120 [00:19<00:52,  1.88it/s] 19%|█▉        | 23/120 [00:20<00:59,  1.62it/s] 20%|██        | 24/120 [00:20<00:54,  1.77it/s] 21%|██        | 25/120 [00:21<00:57,  1.66it/s] 25%|██▌       | 30/120 [00:22<00:28,  3.17it/s] 27%|██▋       | 32/120 [00:24<00:43,  2.01it/s] 28%|██▊       | 33/120 [00:25<00:47,  1.82it/s] 28%|██▊       | 34/120 [00:25<00:47,  1.81it/s] 29%|██▉       | 35/120 [00:26<00:54,  1.55it/s] 31%|███       | 37/120 [00:27<00:41,  2.02it/s] 32%|███▏      | 38/120 [00:27<00:33,  2.42it/s] 32%|███▎      | 39/120 [00:27<00:31,  2.61it/s] 33%|███▎      | 40/120 [00:27<00:26,  3.03it/s] 37%|███▋      | 44/120 [00:29<00:23,  3.28it/s] 38%|███▊      | 46/120 [00:29<00:22,  3.30it/s] 39%|███▉      | 47/120 [00:30<00:25,  2.85it/s] 41%|████      | 49/120 [00:30<00:21,  3.24it/s] 42%|████▏     | 50/120 [00:31<00:30,  2.28it/s] 42%|████▎     | 51/120 [00:32<00:29,  2.37it/s] 43%|████▎     | 52/120 [00:32<00:26,  2.61it/s] 44%|████▍     | 53/120 [00:32<00:30,  2.17it/s] 46%|████▌     | 55/120 [00:33<00:28,  2.26it/s] 48%|████▊     | 57/120 [00:35<00:35,  1.79it/s] 49%|████▉     | 59/120 [00:35<00:28,  2.16it/s] 50%|█████     | 60/120 [00:36<00:32,  1.87it/s] 52%|█████▏    | 62/120 [00:37<00:25,  2.30it/s] 52%|█████▎    | 63/120 [00:37<00:24,  2.28it/s] 53%|█████▎    | 64/120 [00:38<00:30,  1.87it/s] 54%|█████▍    | 65/120 [00:38<00:28,  1.95it/s] 55%|█████▌    | 66/120 [00:39<00:26,  2.06it/s] 56%|█████▌    | 67/120 [00:39<00:26,  2.00it/s] 57%|█████▊    | 69/120 [00:41<00:28,  1.79it/s] 58%|█████▊    | 70/120 [00:42<00:32,  1.55it/s] 59%|█████▉    | 71/120 [00:42<00:30,  1.58it/s] 62%|██████▏   | 74/120 [00:43<00:22,  2.06it/s] 62%|██████▎   | 75/120 [00:44<00:21,  2.12it/s] 63%|██████▎   | 76/120 [00:44<00:22,  1.96it/s] 66%|██████▌   | 79/120 [00:45<00:17,  2.37it/s] 67%|██████▋   | 80/120 [00:46<00:21,  1.88it/s] 68%|██████▊   | 81/120 [00:46<00:17,  2.25it/s] 69%|██████▉   | 83/120 [00:47<00:13,  2.70it/s] 70%|███████   | 84/120 [00:47<00:14,  2.57it/s] 71%|███████   | 85/120 [00:48<00:14,  2.35it/s] 72%|███████▏  | 86/120 [00:49<00:18,  1.83it/s] 73%|███████▎  | 88/120 [00:49<00:13,  2.34it/s] 75%|███████▌  | 90/120 [00:50<00:10,  2.90it/s] 77%|███████▋  | 92/120 [00:50<00:08,  3.19it/s] 78%|███████▊  | 94/120 [00:51<00:07,  3.70it/s] 81%|████████  | 97/120 [00:51<00:05,  4.30it/s] 82%|████████▏ | 98/120 [00:52<00:05,  3.74it/s] 82%|████████▎ | 99/120 [00:52<00:06,  3.40it/s] 84%|████████▍ | 101/120 [00:53<00:06,  2.92it/s] 85%|████████▌ | 102/120 [00:53<00:06,  2.65it/s] 86%|████████▌ | 103/120 [00:54<00:07,  2.13it/s] 87%|████████▋ | 104/120 [00:55<00:08,  1.83it/s] 88%|████████▊ | 105/120 [00:55<00:07,  1.94it/s] 89%|████████▉ | 107/120 [00:56<00:05,  2.30it/s] 90%|█████████ | 108/120 [00:56<00:04,  2.43it/s] 92%|█████████▏| 110/120 [00:57<00:03,  3.10it/s] 92%|█████████▎| 111/120 [00:57<00:02,  3.09it/s] 94%|█████████▍| 113/120 [00:57<00:01,  4.54it/s]100%|██████████| 120/120 [00:57<00:00,  2.08it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           2.50      
+Benchmark duration (s):                  57.72     
+Total input tokens:                      360000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              2.08      
+Output token throughput (tok/s):         532.24    
+Peak output token throughput (tok/s):    807.00    
+Peak concurrent requests:                39.00     
+Total token throughput (tok/s):          6769.37   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          3236.72   
+Median TTFT (ms):                        2808.08   
+P50 TTFT (ms):                           2808.08   
+P90 TTFT (ms):                           5842.65   
+P99 TTFT (ms):                           6289.32   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          26.03     
+Median TPOT (ms):                        26.16     
+P50 TPOT (ms):                           26.16     
+P90 TPOT (ms):                           29.13     
+P99 TPOT (ms):                           29.26     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           26.05     
+Median ITL (ms):                         25.09     
+P50 ITL (ms):                            25.09     
+P90 ITL (ms):                            29.76     
+P99 ITL (ms):                            34.44     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          9873.63   
+Median E2EL (ms):                        9433.09   
+P50 E2EL (ms):                           9433.09   
+P90 E2EL (ms):                           12955.18  
+P99 E2EL (ms):                           13685.95  
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "appender"
+ - leaked function "_register_filelike"
+ - leaked function ""
+ - leaked function "fetch_df"
+ - leaked function "_submit"
+ - leaked function "fetchall"
+ - leaked function ""
+ - leaked function "arrow_table"
+ - leaked function "__getitem__"
+ - leaked function "fetchnumpy"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 2.5, "completed": 120, "failed": 0, "request_throughput": 2.079044547160932, "output_throughput": 532.2354040731985, "median_ttft_ms": 2808.0760875000124, "p90_ttft_ms": 5842.653697601055, "p99_ttft_ms": 6289.316745469478, "mean_tpot_ms": 26.027096582679373, "p99_tpot_ms": 29.258810323921995, "mean_itl_ms": 26.047526014847886, "median_itl_ms": 25.089731499974732, "p90_itl_ms": 29.756708499917295, "p99_itl_ms": 34.43811574879874, "input_len": 3000, "output_len": 256}
+
+######## qwen-disaggregated: input=6000 tokens @ 0.5 req/s ########
+W1228 19:05:33.886000 366 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:05:43,566 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:05:43,566 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:05:43,568 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f81bec4ae80>, trust_remote_code=False, seed=4260002, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=6000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=0.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in6000-rate0.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-1db2d505-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=366) INFO 12-28 19:05:44 [utils.py:88] Sampling input_len from [6000, 6000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 0.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:13<25:51, 13.04s/it]  2%|▏         | 2/120 [00:15<12:51,  6.53s/it]  2%|▎         | 3/120 [00:16<08:20,  4.27s/it]  3%|▎         | 4/120 [00:20<07:59,  4.14s/it]  4%|▍         | 5/120 [00:24<07:43,  4.03s/it]  5%|▌         | 6/120 [00:26<06:28,  3.41s/it]  6%|▌         | 7/120 [00:27<04:42,  2.50s/it]  7%|▋         | 8/120 [00:27<03:32,  1.89s/it]  8%|▊         | 10/120 [00:30<02:48,  1.53s/it] 10%|█         | 12/120 [00:31<02:01,  1.13s/it] 11%|█         | 13/120 [00:33<02:34,  1.45s/it] 12%|█▏        | 14/120 [00:35<02:48,  1.59s/it] 12%|█▎        | 15/120 [00:39<03:49,  2.18s/it] 13%|█▎        | 16/120 [00:42<04:13,  2.44s/it] 14%|█▍        | 17/120 [00:43<03:25,  1.99s/it] 15%|█▌        | 18/120 [00:48<04:52,  2.87s/it] 16%|█▌        | 19/120 [00:52<05:15,  3.13s/it] 17%|█▋        | 20/120 [00:55<05:04,  3.04s/it] 18%|█▊        | 21/120 [00:56<04:14,  2.58s/it] 18%|█▊        | 22/120 [00:56<03:01,  1.85s/it] 19%|█▉        | 23/120 [00:58<02:53,  1.79s/it] 20%|██        | 24/120 [01:04<04:56,  3.09s/it] 22%|██▏       | 26/120 [01:06<03:09,  2.02s/it] 22%|██▎       | 27/120 [01:08<03:11,  2.06s/it] 23%|██▎       | 28/120 [01:09<02:48,  1.83s/it] 24%|██▍       | 29/120 [01:10<02:29,  1.65s/it] 27%|██▋       | 32/120 [01:11<01:26,  1.01it/s] 28%|██▊       | 33/120 [01:13<01:27,  1.01s/it] 28%|██▊       | 34/120 [01:13<01:23,  1.03it/s] 29%|██▉       | 35/120 [01:16<01:59,  1.40s/it] 31%|███       | 37/120 [01:17<01:31,  1.10s/it] 32%|███▏      | 38/120 [01:20<01:47,  1.32s/it] 32%|███▎      | 39/120 [01:20<01:32,  1.14s/it] 34%|███▍      | 41/120 [01:23<01:32,  1.17s/it] 36%|███▌      | 43/120 [01:25<01:33,  1.21s/it] 37%|███▋      | 44/120 [01:26<01:20,  1.06s/it] 38%|███▊      | 45/120 [01:26<01:11,  1.05it/s] 39%|███▉      | 47/120 [01:29<01:17,  1.06s/it] 40%|████      | 48/120 [01:37<03:14,  2.70s/it] 41%|████      | 49/120 [01:39<02:49,  2.39s/it] 42%|████▏     | 50/120 [01:39<02:14,  1.93s/it] 44%|████▍     | 53/120 [01:45<02:04,  1.86s/it] 45%|████▌     | 54/120 [01:45<01:48,  1.65s/it] 46%|████▌     | 55/120 [01:52<02:56,  2.72s/it] 47%|████▋     | 56/120 [01:54<02:39,  2.50s/it] 48%|████▊     | 57/120 [01:56<02:30,  2.38s/it] 49%|████▉     | 59/120 [01:59<02:05,  2.06s/it] 50%|█████     | 60/120 [01:59<01:38,  1.64s/it] 52%|█████▏    | 62/120 [02:02<01:26,  1.49s/it] 52%|█████▎    | 63/120 [02:03<01:21,  1.42s/it] 53%|█████▎    | 64/120 [02:06<01:49,  1.95s/it] 54%|█████▍    | 65/120 [02:07<01:29,  1.63s/it] 55%|█████▌    | 66/120 [02:11<01:56,  2.16s/it] 56%|█████▌    | 67/120 [02:13<01:53,  2.14s/it] 57%|█████▋    | 68/120 [02:14<01:31,  1.77s/it] 57%|█████▊    | 69/120 [02:17<01:51,  2.19s/it] 58%|█████▊    | 70/120 [02:19<01:48,  2.17s/it] 59%|█████▉    | 71/120 [02:22<01:53,  2.31s/it] 61%|██████    | 73/120 [02:24<01:28,  1.88s/it] 62%|██████▏   | 74/120 [02:27<01:37,  2.12s/it] 62%|██████▎   | 75/120 [02:32<02:03,  2.74s/it] 64%|██████▍   | 77/120 [02:34<01:29,  2.08s/it] 65%|██████▌   | 78/120 [02:39<01:50,  2.63s/it] 66%|██████▌   | 79/120 [02:42<01:58,  2.89s/it] 67%|██████▋   | 80/120 [02:43<01:35,  2.39s/it] 68%|██████▊   | 81/120 [02:44<01:18,  2.02s/it] 68%|██████▊   | 82/120 [02:47<01:27,  2.32s/it] 69%|██████▉   | 83/120 [02:49<01:14,  2.03s/it] 70%|███████   | 84/120 [02:50<01:10,  1.96s/it] 71%|███████   | 85/120 [02:53<01:16,  2.20s/it] 72%|███████▏  | 86/120 [02:59<01:47,  3.16s/it] 72%|███████▎  | 87/120 [03:03<01:59,  3.61s/it] 74%|███████▍  | 89/120 [03:05<01:09,  2.24s/it] 75%|███████▌  | 90/120 [03:06<00:59,  1.98s/it] 76%|███████▌  | 91/120 [03:07<00:48,  1.67s/it] 77%|███████▋  | 92/120 [03:08<00:42,  1.50s/it] 78%|███████▊  | 93/120 [03:10<00:50,  1.87s/it] 78%|███████▊  | 94/120 [03:12<00:44,  1.71s/it] 79%|███████▉  | 95/120 [03:19<01:21,  3.25s/it] 80%|████████  | 96/120 [03:24<01:31,  3.81s/it] 81%|████████  | 97/120 [03:26<01:13,  3.22s/it] 82%|████████▏ | 98/120 [03:27<00:59,  2.72s/it] 83%|████████▎ | 100/120 [03:28<00:31,  1.58s/it] 85%|████████▌ | 102/120 [03:30<00:24,  1.35s/it] 86%|████████▌ | 103/120 [03:31<00:20,  1.23s/it] 87%|████████▋ | 104/120 [03:37<00:40,  2.51s/it] 88%|████████▊ | 105/120 [03:40<00:37,  2.51s/it] 88%|████████▊ | 106/120 [03:42<00:34,  2.43s/it] 90%|█████████ | 108/120 [03:44<00:22,  1.91s/it] 91%|█████████ | 109/120 [03:48<00:25,  2.32s/it] 92%|█████████▏| 110/120 [03:54<00:31,  3.17s/it] 93%|█████████▎| 112/120 [03:56<00:18,  2.27s/it] 94%|█████████▍| 113/120 [03:56<00:12,  1.82s/it] 96%|█████████▌| 115/120 [03:59<00:08,  1.77s/it] 98%|█████████▊| 117/120 [04:02<00:04,  1.61s/it] 98%|█████████▊| 118/120 [04:04<00:03,  1.67s/it] 99%|█████████▉| 119/120 [04:05<00:01,  1.57s/it]100%|██████████| 120/120 [04:06<00:00,  1.48s/it]100%|██████████| 120/120 [04:06<00:00,  2.06s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           0.50      
+Benchmark duration (s):                  246.90    
+Total input tokens:                      720000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              0.49      
+Output token throughput (tok/s):         124.42    
+Peak output token throughput (tok/s):    303.00    
+Peak concurrent requests:                10.00     
+Total token throughput (tok/s):          3040.53   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          1754.82   
+Median TTFT (ms):                        1353.14   
+P50 TTFT (ms):                           1353.14   
+P90 TTFT (ms):                           2715.47   
+P99 TTFT (ms):                           3514.60   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          22.51     
+Median TPOT (ms):                        22.48     
+P50 TPOT (ms):                           22.48     
+P90 TPOT (ms):                           23.32     
+P99 TPOT (ms):                           23.74     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           22.51     
+Median ITL (ms):                         22.55     
+P50 ITL (ms):                            22.55     
+P90 ITL (ms):                            23.93     
+P99 ITL (ms):                            27.59     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          7495.44   
+Median E2EL (ms):                        7209.41   
+P50 E2EL (ms):                           7209.41   
+P90 E2EL (ms):                           8565.00   
+P99 E2EL (ms):                           9499.65   
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "appender"
+ - leaked function "fetchall"
+ - leaked function "map_type"
+ - leaked function "df"
+ - leaked function "_check_text"
+ - leaked function "struct_type"
+ - leaked function "interrupt"
+ - leaked function "__init__"
+ - leaked function ""
+ - leaked function "tf"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 0.5, "completed": 120, "failed": 0, "request_throughput": 0.4860181662809463, "output_throughput": 124.42065056792225, "median_ttft_ms": 1353.1367715004308, "p90_ttft_ms": 2715.46961900076, "p99_ttft_ms": 3514.6010568699426, "mean_tpot_ms": 22.5122322240846, "p99_tpot_ms": 23.743201079688994, "mean_itl_ms": 22.512232224084595, "median_itl_ms": 22.545364499819698, "p90_itl_ms": 23.92808129934565, "p99_itl_ms": 27.592787910380135, "input_len": 6000, "output_len": 256}
+
+######## qwen-disaggregated: input=6000 tokens @ 1 req/s ########
+W1228 19:10:13.992000 401 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:10:23,660 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:10:23,660 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:10:23,662 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f13e6b5b1a0>, trust_remote_code=False, seed=4260004, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=6000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=1.0, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in6000-rate1.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-13b5acdf-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=401) INFO 12-28 19:10:24 [utils.py:88] Sampling input_len from [6000, 6000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 1.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:06<13:36,  6.86s/it]  2%|▏         | 2/120 [00:07<06:47,  3.45s/it]  2%|▎         | 3/120 [00:10<06:17,  3.23s/it]  3%|▎         | 4/120 [00:16<07:50,  4.06s/it]  4%|▍         | 5/120 [00:16<05:22,  2.80s/it]  6%|▌         | 7/120 [00:19<03:57,  2.10s/it]  8%|▊         | 9/120 [00:20<02:36,  1.41s/it]  8%|▊         | 10/120 [00:22<03:00,  1.64s/it]  9%|▉         | 11/120 [00:26<03:59,  2.20s/it] 10%|█         | 12/120 [00:31<05:16,  2.93s/it] 11%|█         | 13/120 [00:32<04:01,  2.26s/it] 12%|█▎        | 15/120 [00:33<02:30,  1.43s/it] 13%|█▎        | 16/120 [00:37<03:49,  2.20s/it] 14%|█▍        | 17/120 [00:40<04:13,  2.46s/it] 15%|█▌        | 18/120 [00:42<03:40,  2.16s/it] 16%|█▌        | 19/120 [00:44<03:38,  2.16s/it] 17%|█▋        | 20/120 [00:45<03:13,  1.93s/it] 18%|█▊        | 21/120 [00:46<02:39,  1.61s/it] 18%|█▊        | 22/120 [00:46<02:00,  1.23s/it] 21%|██        | 25/120 [00:52<02:33,  1.62s/it] 22%|██▏       | 26/120 [00:54<02:29,  1.59s/it] 22%|██▎       | 27/120 [00:54<02:04,  1.34s/it] 23%|██▎       | 28/120 [00:55<01:54,  1.25s/it] 24%|██▍       | 29/120 [00:56<01:44,  1.14s/it] 25%|██▌       | 30/120 [00:57<01:27,  1.03it/s] 26%|██▌       | 31/120 [00:57<01:25,  1.04it/s] 27%|██▋       | 32/120 [00:59<01:34,  1.07s/it] 28%|██▊       | 33/120 [01:00<01:28,  1.02s/it] 28%|██▊       | 34/120 [01:01<01:24,  1.01it/s] 30%|███       | 36/120 [01:02<01:11,  1.18it/s] 31%|███       | 37/120 [01:03<01:20,  1.03it/s] 34%|███▍      | 41/120 [01:04<00:40,  1.94it/s] 35%|███▌      | 42/120 [01:05<00:42,  1.82it/s] 36%|███▌      | 43/120 [01:06<00:53,  1.45it/s] 37%|███▋      | 44/120 [01:07<00:50,  1.51it/s] 38%|███▊      | 45/120 [01:08<01:05,  1.15it/s] 38%|███▊      | 46/120 [01:09<00:57,  1.28it/s] 40%|████      | 48/120 [01:09<00:44,  1.63it/s] 41%|████      | 49/120 [01:10<00:47,  1.51it/s] 42%|████▏     | 50/120 [01:11<00:44,  1.58it/s] 42%|████▎     | 51/120 [01:12<01:00,  1.14it/s] 43%|████▎     | 52/120 [01:13<00:52,  1.29it/s] 44%|████▍     | 53/120 [01:14<01:07,  1.00s/it] 46%|████▌     | 55/120 [01:15<00:45,  1.43it/s] 47%|████▋     | 56/120 [01:16<00:48,  1.31it/s] 48%|████▊     | 57/120 [01:17<00:43,  1.44it/s] 48%|████▊     | 58/120 [01:17<00:46,  1.35it/s] 49%|████▉     | 59/120 [01:19<00:55,  1.11it/s] 50%|█████     | 60/120 [01:20<00:52,  1.13it/s] 51%|█████     | 61/120 [01:20<00:51,  1.15it/s] 52%|█████▏    | 62/120 [01:21<00:41,  1.41it/s] 56%|█████▌    | 67/120 [01:23<00:25,  2.07it/s] 57%|█████▊    | 69/120 [01:23<00:22,  2.29it/s] 58%|█████▊    | 70/120 [01:26<00:41,  1.20it/s] 59%|█████▉    | 71/120 [01:29<00:55,  1.14s/it] 60%|██████    | 72/120 [01:30<00:57,  1.20s/it] 61%|██████    | 73/120 [01:31<00:51,  1.09s/it] 63%|██████▎   | 76/120 [01:32<00:35,  1.25it/s] 65%|██████▌   | 78/120 [01:33<00:27,  1.52it/s] 66%|██████▌   | 79/120 [01:36<00:49,  1.20s/it] 67%|██████▋   | 80/120 [01:37<00:44,  1.12s/it] 68%|██████▊   | 81/120 [01:38<00:39,  1.01s/it] 68%|██████▊   | 82/120 [01:39<00:43,  1.14s/it] 69%|██████▉   | 83/120 [01:40<00:38,  1.05s/it] 71%|███████   | 85/120 [01:41<00:23,  1.48it/s] 72%|███████▎  | 87/120 [01:41<00:18,  1.76it/s] 73%|███████▎  | 88/120 [01:43<00:23,  1.34it/s] 74%|███████▍  | 89/120 [01:43<00:19,  1.63it/s] 75%|███████▌  | 90/120 [01:44<00:22,  1.35it/s] 76%|███████▌  | 91/120 [01:45<00:20,  1.43it/s] 77%|███████▋  | 92/120 [01:45<00:17,  1.61it/s] 79%|███████▉  | 95/120 [01:47<00:13,  1.85it/s] 80%|████████  | 96/120 [01:47<00:14,  1.70it/s] 81%|████████  | 97/120 [01:48<00:12,  1.80it/s] 82%|████████▎ | 99/120 [01:48<00:10,  2.06it/s] 83%|████████▎ | 100/120 [01:50<00:14,  1.35it/s] 84%|████████▍ | 101/120 [01:51<00:15,  1.20it/s] 85%|████████▌ | 102/120 [01:52<00:14,  1.21it/s] 87%|████████▋ | 104/120 [01:52<00:09,  1.76it/s] 88%|████████▊ | 106/120 [01:53<00:06,  2.09it/s] 89%|████████▉ | 107/120 [01:58<00:17,  1.33s/it] 90%|█████████ | 108/120 [02:00<00:19,  1.61s/it] 91%|█████████ | 109/120 [02:02<00:17,  1.58s/it] 92%|█████████▏| 110/120 [02:03<00:14,  1.43s/it] 92%|█████████▎| 111/120 [02:03<00:10,  1.16s/it] 93%|█████████▎| 112/120 [02:04<00:08,  1.09s/it] 94%|█████████▍| 113/120 [02:05<00:06,  1.00it/s] 96%|█████████▌| 115/120 [02:05<00:03,  1.62it/s] 98%|█████████▊| 117/120 [02:06<00:01,  1.95it/s] 98%|█████████▊| 118/120 [02:07<00:01,  1.34it/s] 99%|█████████▉| 119/120 [02:08<00:00,  1.59it/s]100%|██████████| 120/120 [02:08<00:00,  1.07s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           1.00      
+Benchmark duration (s):                  128.16    
+Total input tokens:                      720000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              0.94      
+Output token throughput (tok/s):         239.70    
+Peak output token throughput (tok/s):    477.00    
+Peak concurrent requests:                21.00     
+Total token throughput (tok/s):          5857.79   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          3458.84   
+Median TTFT (ms):                        3363.73   
+P50 TTFT (ms):                           3363.73   
+P90 TTFT (ms):                           5631.34   
+P99 TTFT (ms):                           6686.33   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          24.52     
+Median TPOT (ms):                        24.66     
+P50 TPOT (ms):                           24.66     
+P90 TPOT (ms):                           26.10     
+P99 TPOT (ms):                           26.36     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           24.53     
+Median ITL (ms):                         24.42     
+P50 ITL (ms):                            24.42     
+P90 ITL (ms):                            26.97     
+P99 ITL (ms):                            32.69     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          9711.43   
+Median E2EL (ms):                        9631.66   
+P50 E2EL (ms):                           9631.66   
+P90 E2EL (ms):                           12276.01  
+P99 E2EL (ms):                           13244.86  
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "__getattr__"
+ - leaked function "to_box"
+ - leaked function "df"
+ - leaked function "unregister_filesystem"
+ - leaked function "_create_view"
+ - leaked function "_submit"
+ - leaked function "__new__"
+ - leaked function "_register_source"
+ - leaked function "row_type"
+ - leaked function "torch"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 1.0, "completed": 120, "failed": 0, "request_throughput": 0.936346745166321, "output_throughput": 239.70476676257817, "median_ttft_ms": 3363.732750001873, "p90_ttft_ms": 5631.337587800227, "p99_ttft_ms": 6686.331080079472, "mean_tpot_ms": 24.519949922189472, "p99_tpot_ms": 26.3600359927769, "mean_itl_ms": 24.53117333482632, "median_itl_ms": 24.419440498604672, "p90_itl_ms": 26.96650300094916, "p99_itl_ms": 32.69374714855076, "input_len": 6000, "output_len": 256}
+
+######## qwen-disaggregated: input=6000 tokens @ 1.5 req/s ########
+W1228 19:12:54.418000 437 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:13:03,277 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:13:03,277 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:13:03,278 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7fd167bb6e80>, trust_remote_code=False, seed=4260006, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=6000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=1.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in6000-rate1.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-62fd3ecc-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=437) INFO 12-28 19:13:04 [utils.py:88] Sampling input_len from [6000, 6000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 1.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:08<16:55,  8.53s/it]  2%|▏         | 2/120 [00:10<08:47,  4.47s/it]  2%|▎         | 3/120 [00:11<05:37,  2.88s/it]  3%|▎         | 4/120 [00:12<04:01,  2.08s/it]  4%|▍         | 5/120 [00:13<03:39,  1.91s/it]  5%|▌         | 6/120 [00:13<02:36,  1.38s/it]  6%|▌         | 7/120 [00:14<01:49,  1.03it/s]  7%|▋         | 8/120 [00:15<02:13,  1.19s/it]  8%|▊         | 9/120 [00:16<01:50,  1.01it/s]  8%|▊         | 10/120 [00:17<01:46,  1.04it/s] 11%|█         | 13/120 [00:18<01:12,  1.48it/s] 12%|█▎        | 15/120 [00:20<01:14,  1.41it/s] 13%|█▎        | 16/120 [00:20<01:11,  1.46it/s] 14%|█▍        | 17/120 [00:21<01:14,  1.38it/s] 15%|█▌        | 18/120 [00:21<01:06,  1.54it/s] 16%|█▌        | 19/120 [00:22<01:08,  1.47it/s] 18%|█▊        | 21/120 [00:23<00:51,  1.94it/s] 19%|█▉        | 23/120 [00:25<01:03,  1.53it/s] 20%|██        | 24/120 [00:26<01:15,  1.27it/s] 21%|██        | 25/120 [00:26<01:06,  1.43it/s] 22%|██▏       | 26/120 [00:27<01:04,  1.45it/s] 24%|██▍       | 29/120 [00:28<00:43,  2.10it/s] 25%|██▌       | 30/120 [00:29<01:02,  1.45it/s] 26%|██▌       | 31/120 [00:30<01:07,  1.31it/s] 27%|██▋       | 32/120 [00:32<01:18,  1.12it/s] 28%|██▊       | 33/120 [00:32<01:15,  1.16it/s] 28%|██▊       | 34/120 [00:34<01:25,  1.01it/s] 29%|██▉       | 35/120 [00:35<01:20,  1.05it/s] 30%|███       | 36/120 [00:36<01:29,  1.07s/it] 31%|███       | 37/120 [00:37<01:20,  1.03it/s] 32%|███▏      | 38/120 [00:37<01:11,  1.15it/s] 32%|███▎      | 39/120 [00:39<01:20,  1.01it/s] 33%|███▎      | 40/120 [00:40<01:16,  1.05it/s] 34%|███▍      | 41/120 [00:41<01:25,  1.08s/it] 35%|███▌      | 42/120 [00:42<01:20,  1.03s/it] 36%|███▌      | 43/120 [00:43<01:26,  1.12s/it] 38%|███▊      | 45/120 [00:44<01:02,  1.20it/s] 38%|███▊      | 46/120 [00:46<01:12,  1.02it/s] 39%|███▉      | 47/120 [00:47<01:11,  1.02it/s] 40%|████      | 48/120 [00:47<01:08,  1.05it/s] 42%|████▎     | 51/120 [00:49<00:49,  1.40it/s] 44%|████▍     | 53/120 [00:49<00:36,  1.83it/s] 45%|████▌     | 54/120 [00:51<00:51,  1.29it/s] 46%|████▌     | 55/120 [00:52<00:46,  1.39it/s] 50%|█████     | 60/120 [00:52<00:22,  2.65it/s] 51%|█████     | 61/120 [00:53<00:24,  2.38it/s] 52%|█████▏    | 62/120 [00:54<00:24,  2.37it/s] 53%|█████▎    | 64/120 [00:54<00:19,  2.86it/s] 54%|█████▍    | 65/120 [00:55<00:24,  2.24it/s] 55%|█████▌    | 66/120 [00:55<00:27,  1.98it/s] 56%|█████▌    | 67/120 [00:57<00:36,  1.45it/s] 57%|█████▋    | 68/120 [00:58<00:36,  1.41it/s] 57%|█████▊    | 69/120 [00:59<00:44,  1.16it/s] 58%|█████▊    | 70/120 [01:00<00:42,  1.19it/s] 59%|█████▉    | 71/120 [01:01<00:49,  1.00s/it] 60%|██████    | 72/120 [01:02<00:46,  1.03it/s] 62%|██████▎   | 75/120 [01:02<00:23,  1.88it/s] 63%|██████▎   | 76/120 [01:03<00:25,  1.70it/s] 64%|██████▍   | 77/120 [01:04<00:24,  1.76it/s] 65%|██████▌   | 78/120 [01:05<00:26,  1.59it/s] 66%|██████▌   | 79/120 [01:05<00:28,  1.46it/s] 68%|██████▊   | 81/120 [01:07<00:25,  1.50it/s] 68%|██████▊   | 82/120 [01:08<00:26,  1.43it/s] 69%|██████▉   | 83/120 [01:08<00:23,  1.55it/s] 70%|███████   | 84/120 [01:09<00:24,  1.47it/s] 71%|███████   | 85/120 [01:09<00:22,  1.58it/s] 73%|███████▎  | 88/120 [01:10<00:15,  2.06it/s] 74%|███████▍  | 89/120 [01:12<00:22,  1.35it/s] 75%|███████▌  | 90/120 [01:12<00:19,  1.52it/s] 77%|███████▋  | 92/120 [01:13<00:16,  1.70it/s] 78%|███████▊  | 93/120 [01:15<00:20,  1.32it/s] 78%|███████▊  | 94/120 [01:16<00:21,  1.22it/s] 79%|███████▉  | 95/120 [01:17<00:23,  1.05it/s] 80%|████████  | 96/120 [01:18<00:21,  1.11it/s] 81%|████████  | 97/120 [01:18<00:18,  1.26it/s] 82%|████████▏ | 98/120 [01:20<00:23,  1.06s/it] 82%|████████▎ | 99/120 [01:21<00:23,  1.13s/it] 83%|████████▎ | 100/120 [01:22<00:18,  1.05it/s] 84%|████████▍ | 101/120 [01:23<00:20,  1.10s/it] 85%|████████▌ | 102/120 [01:24<00:19,  1.06s/it] 86%|████████▌ | 103/120 [01:26<00:20,  1.23s/it] 87%|████████▋ | 104/120 [01:26<00:15,  1.03it/s] 88%|████████▊ | 105/120 [01:27<00:13,  1.12it/s] 88%|████████▊ | 106/120 [01:29<00:16,  1.17s/it] 89%|████████▉ | 107/120 [01:30<00:16,  1.28s/it] 91%|█████████ | 109/120 [01:33<00:12,  1.17s/it] 92%|█████████▏| 110/120 [01:33<00:09,  1.06it/s] 92%|█████████▎| 111/120 [01:33<00:07,  1.19it/s] 93%|█████████▎| 112/120 [01:33<00:05,  1.55it/s]100%|██████████| 120/120 [01:33<00:00,  1.28it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           1.50      
+Benchmark duration (s):                  93.96     
+Total input tokens:                      720000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              1.28      
+Output token throughput (tok/s):         326.96    
+Peak output token throughput (tok/s):    550.00    
+Peak concurrent requests:                25.00     
+Total token throughput (tok/s):          7990.16   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          6102.71   
+Median TTFT (ms):                        5167.42   
+P50 TTFT (ms):                           5167.42   
+P90 TTFT (ms):                           10446.35  
+P99 TTFT (ms):                           11373.78  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          25.47     
+Median TPOT (ms):                        25.85     
+P50 TPOT (ms):                           25.85     
+P90 TPOT (ms):                           27.12     
+P99 TPOT (ms):                           27.75     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           25.47     
+Median ITL (ms):                         25.65     
+P50 ITL (ms):                            25.65     
+P90 ITL (ms):                            28.21     
+P99 ITL (ms):                            33.33     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          12597.17  
+Median E2EL (ms):                        11597.35  
+P50 E2EL (ms):                           11597.35  
+P90 E2EL (ms):                           17147.66  
+P99 E2EL (ms):                           18230.29  
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "duplicate"
+ - leaked function "__exit__"
+ - leaked function "extract_statements"
+ - leaked function "tf"
+ - leaked function ""
+ - leaked function "arrow_table"
+ - leaked function "__enter__"
+ - leaked function "load_extension"
+ - leaked function "sqltype"
+ - leaked function "register_filesystem"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 1.5, "completed": 120, "failed": 0, "request_throughput": 1.2772000164059474, "output_throughput": 326.96320419992253, "median_ttft_ms": 5167.423401999258, "p90_ttft_ms": 10446.350906002046, "p99_ttft_ms": 11373.776365111116, "mean_tpot_ms": 25.4684761064381, "p99_tpot_ms": 27.75026384199651, "mean_itl_ms": 25.4684761064381, "median_itl_ms": 25.64602300117258, "p90_itl_ms": 28.20815190243593, "p99_itl_ms": 33.33183060807638, "input_len": 6000, "output_len": 256}
+
+######## qwen-disaggregated: input=6000 tokens @ 2 req/s ########
+W1228 19:15:00.261000 473 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:15:09,367 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:15:09,368 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:15:09,369 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7ff17bebf1a0>, trust_remote_code=False, seed=4260008, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=6000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=2.0, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in6000-rate2.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-be8a16c3-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=473) INFO 12-28 19:15:10 [utils.py:88] Sampling input_len from [6000, 6000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 2.0
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:08<16:06,  8.12s/it]  2%|▏         | 2/120 [00:08<07:32,  3.83s/it]  2%|▎         | 3/120 [00:09<04:47,  2.46s/it]  3%|▎         | 4/120 [00:10<03:20,  1.73s/it]  4%|▍         | 5/120 [00:11<02:46,  1.45s/it]  5%|▌         | 6/120 [00:12<02:41,  1.41s/it]  6%|▌         | 7/120 [00:13<02:32,  1.35s/it]  7%|▋         | 8/120 [00:14<02:15,  1.21s/it]  8%|▊         | 9/120 [00:15<02:01,  1.09s/it]  8%|▊         | 10/120 [00:17<02:09,  1.18s/it]  9%|▉         | 11/120 [00:17<01:54,  1.05s/it] 10%|█         | 12/120 [00:18<01:40,  1.08it/s] 11%|█         | 13/120 [00:19<01:29,  1.20it/s] 12%|█▏        | 14/120 [00:19<01:31,  1.16it/s] 12%|█▎        | 15/120 [00:21<01:45,  1.01s/it] 13%|█▎        | 16/120 [00:21<01:31,  1.13it/s] 14%|█▍        | 17/120 [00:22<01:28,  1.17it/s] 15%|█▌        | 18/120 [00:24<01:42,  1.01s/it] 16%|█▌        | 19/120 [00:24<01:37,  1.04it/s] 17%|█▋        | 20/120 [00:25<01:27,  1.14it/s] 18%|█▊        | 21/120 [00:27<01:42,  1.04s/it] 18%|█▊        | 22/120 [00:27<01:30,  1.08it/s] 19%|█▉        | 23/120 [00:29<01:45,  1.08s/it] 20%|██        | 24/120 [00:29<01:31,  1.05it/s] 21%|██        | 25/120 [00:31<01:39,  1.05s/it] 22%|██▏       | 26/120 [00:31<01:33,  1.01it/s] 22%|██▎       | 27/120 [00:32<01:28,  1.05it/s] 23%|██▎       | 28/120 [00:34<01:38,  1.07s/it] 24%|██▍       | 29/120 [00:34<01:30,  1.00it/s] 25%|██▌       | 30/120 [00:36<01:38,  1.10s/it] 26%|██▌       | 31/120 [00:37<01:29,  1.00s/it] 27%|██▋       | 32/120 [00:37<01:18,  1.12it/s] 28%|██▊       | 33/120 [00:39<01:34,  1.08s/it] 28%|██▊       | 34/120 [00:39<01:20,  1.06it/s] 29%|██▉       | 35/120 [00:41<01:33,  1.10s/it] 30%|███       | 36/120 [00:42<01:34,  1.13s/it] 31%|███       | 37/120 [00:42<01:11,  1.16it/s] 32%|███▏      | 38/120 [00:44<01:23,  1.02s/it] 32%|███▎      | 39/120 [00:45<01:30,  1.12s/it] 33%|███▎      | 40/120 [00:46<01:18,  1.02it/s] 34%|███▍      | 41/120 [00:47<01:16,  1.03it/s] 35%|███▌      | 42/120 [00:48<01:24,  1.08s/it] 36%|███▌      | 43/120 [00:49<01:15,  1.02it/s] 37%|███▋      | 44/120 [00:50<01:25,  1.13s/it] 38%|███▊      | 45/120 [00:51<01:18,  1.05s/it] 38%|███▊      | 46/120 [00:52<01:07,  1.10it/s] 39%|███▉      | 47/120 [00:53<01:15,  1.03s/it] 40%|████      | 48/120 [00:54<01:10,  1.03it/s] 41%|████      | 49/120 [00:54<01:04,  1.10it/s] 42%|████▏     | 50/120 [00:56<01:14,  1.06s/it] 42%|████▎     | 51/120 [00:57<01:06,  1.04it/s] 43%|████▎     | 52/120 [00:57<00:57,  1.18it/s] 44%|████▍     | 53/120 [00:59<01:09,  1.03s/it] 45%|████▌     | 54/120 [00:59<01:01,  1.08it/s] 46%|████▌     | 55/120 [01:01<01:11,  1.10s/it] 47%|████▋     | 56/120 [01:02<01:16,  1.20s/it] 48%|████▊     | 58/120 [01:04<01:00,  1.02it/s] 49%|████▉     | 59/120 [01:05<01:02,  1.03s/it] 50%|█████     | 60/120 [01:06<01:01,  1.03s/it] 51%|█████     | 61/120 [01:07<00:56,  1.05it/s] 52%|█████▏    | 62/120 [01:08<01:01,  1.06s/it] 52%|█████▎    | 63/120 [01:09<00:53,  1.07it/s] 53%|█████▎    | 64/120 [01:10<01:01,  1.09s/it] 54%|█████▍    | 65/120 [01:11<00:52,  1.05it/s] 55%|█████▌    | 66/120 [01:12<00:49,  1.10it/s] 56%|█████▌    | 67/120 [01:13<00:51,  1.04it/s] 57%|█████▋    | 68/120 [01:14<00:49,  1.04it/s] 57%|█████▊    | 69/120 [01:14<00:43,  1.17it/s] 58%|█████▊    | 70/120 [01:16<00:51,  1.03s/it] 59%|█████▉    | 71/120 [01:16<00:41,  1.19it/s] 60%|██████    | 72/120 [01:17<00:39,  1.21it/s] 61%|██████    | 73/120 [01:18<00:44,  1.07it/s] 62%|██████▏   | 74/120 [01:19<00:41,  1.12it/s] 62%|██████▎   | 75/120 [01:19<00:36,  1.23it/s] 63%|██████▎   | 76/120 [01:21<00:41,  1.07it/s] 64%|██████▍   | 77/120 [01:21<00:38,  1.13it/s] 65%|██████▌   | 78/120 [01:23<00:41,  1.01it/s] 66%|██████▌   | 79/120 [01:23<00:37,  1.08it/s] 67%|██████▋   | 80/120 [01:24<00:31,  1.28it/s] 68%|██████▊   | 81/120 [01:26<00:47,  1.22s/it] 68%|██████▊   | 82/120 [01:27<00:43,  1.15s/it] 69%|██████▉   | 83/120 [01:28<00:45,  1.22s/it] 70%|███████   | 84/120 [01:31<00:54,  1.51s/it] 71%|███████   | 85/120 [01:32<00:51,  1.46s/it] 72%|███████▏  | 86/120 [01:33<00:44,  1.32s/it] 72%|███████▎  | 87/120 [01:35<00:52,  1.58s/it]100%|██████████| 120/120 [01:35<00:00,  1.25it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           2.00      
+Benchmark duration (s):                  95.72     
+Total input tokens:                      720000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              1.25      
+Output token throughput (tok/s):         320.94    
+Peak output token throughput (tok/s):    920.00    
+Peak concurrent requests:                67.00     
+Total token throughput (tok/s):          7842.88   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          25998.92  
+Median TTFT (ms):                        28934.63  
+P50 TTFT (ms):                           28934.63  
+P90 TTFT (ms):                           39378.88  
+P99 TTFT (ms):                           41275.11  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          29.37     
+Median TPOT (ms):                        23.85     
+P50 TPOT (ms):                           23.85     
+P90 TPOT (ms):                           42.17     
+P99 TPOT (ms):                           42.18     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           29.41     
+Median ITL (ms):                         24.07     
+P50 ITL (ms):                            24.07     
+P90 ITL (ms):                            43.10     
+P99 ITL (ms):                            45.35     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          33488.75  
+Median E2EL (ms):                        37237.76  
+P50 E2EL (ms):                           37237.76  
+P90 E2EL (ms):                           47537.42  
+P99 E2EL (ms):                           51857.55  
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "fetchmany"
+ - leaked function "abort"
+ - leaked function "get_table_names"
+ - leaked function "fetchnumpy"
+ - leaked function ""
+ - leaked function "__getattr__"
+ - leaked function "to_box"
+ - leaked function "__repr__"
+ - leaked function "extract_statements"
+ - leaked function "disable_profiling"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 2.0, "completed": 120, "failed": 0, "request_throughput": 1.2536579215817834, "output_throughput": 320.93642792493654, "median_ttft_ms": 28934.634493500198, "p90_ttft_ms": 39378.88196629974, "p99_ttft_ms": 41275.11405383069, "mean_tpot_ms": 29.371884835196823, "p99_tpot_ms": 42.17928148803898, "mean_itl_ms": 29.410329710635562, "median_itl_ms": 24.069147000773228, "p90_itl_ms": 43.09660850231012, "p99_itl_ms": 45.353374868864194, "input_len": 6000, "output_len": 256}
+
+######## qwen-disaggregated: input=6000 tokens @ 2.5 req/s ########
+W1228 19:17:07.910000 509 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+Multiple distributions found for package flashinfer. Picked distribution: flashinfer-python
+/opt/app-root/lib64/python3.12/site-packages/google_crc32c/__init__.py:32: RuntimeWarning: As the c extension couldn't be imported, `google-crc32c` is using a pure python implementation that is significantly slower. If possible, please configure a c build environment and compile the extension
+  warnings.warn(_SLOW_CRC32C_WARNING, RuntimeWarning)
+2026-12-28 19:17:16,843 - INFO - Registered model loader `<class 'modelexpress.engines.vllm.loader.MxModelLoader'>` with load format `mx`
+2026-12-28 19:17:16,843 - INFO - Successfully registered TerratorchFix model with vLLM, this is only required to support vLLM >0.21.0 <=0.24.0 due to a known bug
+2026-12-28 19:17:16,845 - INFO - Successfully registered BartForConditionalGeneration, Florence2ForConditionalGeneration with vLLM
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7f500ae631a0>, trust_remote_code=False, seed=4260010, num_prompts=120, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=6000, random_output_len=256, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label='qwen-disaggregated', backend='openai', base_url='http://openshift-ai-inference-data-science-gateway-class.openshift-ingress.svc.cluster.local/pd-demo/qwen-disaggregated', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='Qwen/Qwen2.5-7B-Instruct', input_len=None, output_len=None, tokenizer='/mnt/models/Qwen2.5-7B-Instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=2.5, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/results', result_filename='qwen-disaggregated-in6000-rate2.5.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-099e030a-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=True, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+(MainProcess pid=509) INFO 12-28 19:17:17 [utils.py:88] Sampling input_len from [6000, 6000] and output_len from [256, 256]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: 2.5
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/120 [00:00<?, ?it/s]  1%|          | 1/120 [00:08<17:35,  8.87s/it]  2%|▏         | 2/120 [00:10<08:38,  4.39s/it]  2%|▎         | 3/120 [00:10<05:01,  2.58s/it]  4%|▍         | 5/120 [00:14<04:02,  2.11s/it]  5%|▌         | 6/120 [00:15<03:34,  1.88s/it]  6%|▌         | 7/120 [00:16<03:00,  1.60s/it]  7%|▋         | 8/120 [00:17<02:35,  1.39s/it]  8%|▊         | 9/120 [00:18<02:33,  1.39s/it]  8%|▊         | 10/120 [00:19<02:34,  1.40s/it]  9%|▉         | 11/120 [00:20<02:05,  1.15s/it] 10%|█         | 12/120 [00:21<01:59,  1.11s/it] 11%|█         | 13/120 [00:22<01:42,  1.05it/s] 12%|█▏        | 14/120 [00:23<01:49,  1.03s/it] 12%|█▎        | 15/120 [00:24<01:48,  1.04s/it] 13%|█▎        | 16/120 [00:25<01:57,  1.13s/it] 14%|█▍        | 17/120 [00:26<01:37,  1.05it/s] 15%|█▌        | 18/120 [00:26<01:26,  1.17it/s] 16%|█▌        | 19/120 [00:27<01:19,  1.27it/s] 17%|█▋        | 20/120 [00:28<01:38,  1.01it/s] 18%|█▊        | 21/120 [00:30<01:47,  1.09s/it] 18%|█▊        | 22/120 [00:31<01:41,  1.03s/it] 20%|██        | 24/120 [00:32<01:24,  1.14it/s] 21%|██        | 25/120 [00:33<01:23,  1.14it/s] 22%|██▏       | 26/120 [00:34<01:14,  1.27it/s] 22%|██▎       | 27/120 [00:34<01:16,  1.22it/s] 24%|██▍       | 29/120 [00:35<00:57,  1.58it/s] 25%|██▌       | 30/120 [00:36<00:53,  1.68it/s] 26%|██▌       | 31/120 [00:36<00:56,  1.56it/s] 27%|██▋       | 32/120 [00:37<00:59,  1.47it/s] 28%|██▊       | 33/120 [00:38<01:12,  1.20it/s] 28%|██▊       | 34/120 [00:39<01:02,  1.37it/s] 29%|██▉       | 35/120 [00:40<01:03,  1.33it/s] 30%|███       | 36/120 [00:41<01:14,  1.13it/s] 31%|███       | 37/120 [00:42<01:12,  1.15it/s] 32%|███▏      | 38/120 [00:43<01:09,  1.17it/s] 32%|███▎      | 39/120 [00:44<01:20,  1.01it/s] 33%|███▎      | 40/120 [00:45<01:13,  1.09it/s] 34%|███▍      | 41/120 [00:46<01:27,  1.10s/it] 35%|███▌      | 42/120 [00:47<01:10,  1.11it/s] 36%|███▌      | 43/120 [00:48<01:27,  1.14s/it] 37%|███▋      | 44/120 [00:49<01:12,  1.05it/s] 38%|███▊      | 45/120 [00:50<01:09,  1.08it/s] 38%|███▊      | 46/120 [00:51<01:17,  1.04s/it] 39%|███▉      | 47/120 [00:52<01:11,  1.02it/s] 40%|████      | 48/120 [00:53<01:19,  1.10s/it] 41%|████      | 49/120 [00:54<01:12,  1.02s/it] 42%|████▏     | 50/120 [00:55<01:00,  1.16it/s] 42%|████▎     | 51/120 [00:56<01:16,  1.10s/it] 43%|████▎     | 52/120 [00:57<01:02,  1.08it/s] 44%|████▍     | 53/120 [00:58<01:10,  1.05s/it] 45%|████▌     | 54/120 [00:59<01:05,  1.01it/s] 46%|████▌     | 55/120 [01:00<01:11,  1.09s/it] 47%|████▋     | 56/120 [01:01<01:04,  1.01s/it] 48%|████▊     | 57/120 [01:02<01:10,  1.12s/it] 48%|████▊     | 58/120 [01:03<01:02,  1.01s/it] 49%|████▉     | 59/120 [01:04<01:00,  1.01it/s] 50%|█████     | 60/120 [01:06<01:05,  1.09s/it] 52%|█████▏    | 62/120 [01:08<01:04,  1.11s/it] 52%|█████▎    | 63/120 [01:08<00:54,  1.05it/s] 53%|█████▎    | 64/120 [01:09<00:52,  1.08it/s] 54%|█████▍    | 65/120 [01:10<00:57,  1.05s/it] 55%|█████▌    | 66/120 [01:11<00:53,  1.02it/s] 56%|█████▌    | 67/120 [01:12<00:50,  1.06it/s] 57%|█████▋    | 68/120 [01:14<00:55,  1.07s/it] 57%|█████▊    | 69/120 [01:14<00:44,  1.14it/s] 58%|█████▊    | 70/120 [01:15<00:42,  1.17it/s] 59%|█████▉    | 71/120 [01:16<00:46,  1.05it/s] 60%|██████    | 72/120 [01:17<00:43,  1.10it/s] 61%|██████    | 73/120 [01:18<00:46,  1.00it/s] 62%|██████▏   | 74/120 [01:19<00:43,  1.06it/s] 62%|██████▎   | 75/120 [01:20<00:40,  1.11it/s] 63%|██████▎   | 76/120 [01:21<00:45,  1.02s/it] 64%|██████▍   | 77/120 [01:22<00:46,  1.09s/it] 66%|██████▌   | 79/120 [01:23<00:35,  1.15it/s] 67%|██████▋   | 80/120 [01:24<00:37,  1.08it/s] 68%|██████▊   | 81/120 [01:25<00:27,  1.39it/s] 68%|██████▊   | 82/120 [01:26<00:36,  1.05it/s] 69%|██████▉   | 83/120 [01:27<00:29,  1.25it/s] 70%|███████   | 84/120 [01:29<00:45,  1.27s/it] 71%|███████   | 85/120 [01:31<00:53,  1.53s/it] 72%|███████▎  | 87/120 [01:33<00:42,  1.30s/it] 73%|███████▎  | 88/120 [01:36<00:50,  1.58s/it] 74%|███████▍  | 89/120 [01:37<00:44,  1.42s/it] 75%|███████▌  | 90/120 [01:38<00:38,  1.28s/it]100%|██████████| 120/120 [01:38<00:00,  1.22it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     120       
+Failed requests:                         0         
+Request rate configured (RPS):           2.50      
+Benchmark duration (s):                  98.01     
+Total input tokens:                      720000    
+Total generated tokens:                  30720     
+Request throughput (req/s):              1.22      
+Output token throughput (tok/s):         313.44    
+Peak output token throughput (tok/s):    888.00    
+Peak concurrent requests:                78.00     
+Total token throughput (tok/s):          7659.60   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          27930.37  
+Median TTFT (ms):                        30078.74  
+P50 TTFT (ms):                           30078.74  
+P90 TTFT (ms):                           46773.95  
+P99 TTFT (ms):                           49719.76  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          28.69     
+Median TPOT (ms):                        23.89     
+P50 TPOT (ms):                           23.89     
+P90 TPOT (ms):                           40.82     
+P99 TPOT (ms):                           40.82     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           28.73     
+Median ITL (ms):                         24.13     
+P50 ITL (ms):                            24.13     
+P90 ITL (ms):                            42.01     
+P99 ITL (ms):                            44.48     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          35247.48  
+Median E2EL (ms):                        36082.00  
+P50 E2EL (ms):                           36082.00  
+P90 E2EL (ms):                           56646.75  
+P99 E2EL (ms):                           60098.66  
+==================================================
+nanobind: leaked 27 instances!
+nanobind: leaked 15 types!
+ - leaked type "_duckdb._sqltypes.DuckDBPyType"
+ - leaked type "token_type"
+ - leaked type "RenderMode"
+ - leaked type "CSVLineTerminator"
+ - leaked type "_duckdb.SourceHandle"
+ - leaked type "_duckdb.DuckDBPyConnection"
+ - leaked type "FunctionNullHandling"
+ - leaked type "StatementType"
+ - leaked type "ExpectedResultType"
+ - leaked type "PythonUDFType"
+ - ... skipped remainder
+nanobind: leaked 111 functions!
+ - leaked function "_submit"
+ - leaked function "begin"
+ - leaked function "__getattr__"
+ - leaked function "create_function"
+ - leaked function "_check_text"
+ - leaked function "row_type"
+ - leaked function "fetchmany"
+ - leaked function "tf"
+ - leaked function ""
+ - leaked function "__exit__"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html
+RESULT_JSON {"label": "qwen-disaggregated", "request_rate": 2.5, "completed": 120, "failed": 0, "request_throughput": 1.2243603026503245, "output_throughput": 313.43623747848306, "median_ttft_ms": 30078.74257450021, "p90_ttft_ms": 46773.95319669995, "p99_ttft_ms": 49719.755666640194, "mean_tpot_ms": 28.69456092506571, "p99_tpot_ms": 40.82294355176918, "mean_itl_ms": 28.729298966299467, "median_itl_ms": 24.13497299858136, "p90_itl_ms": 42.008928800350986, "p99_itl_ms": 44.4816297394573, "input_len": 6000, "output_len": 256}
+ALL_DONE

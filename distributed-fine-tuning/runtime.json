@@ -1,0 +1,93 @@
+{
+  "apiVersion": "trainer.kubeflow.org/v1alpha1",
+  "kind": "TrainingRuntime",
+  "metadata": {
+    "name": "l40s-router"
+  },
+  "spec": {
+    "mlPolicy": {
+      "numNodes": 1,
+      "torch": {}
+    },
+    "template": {
+      "spec": {
+        "replicatedJobs": [
+          {
+            "groupName": "default",
+            "name": "node",
+            "replicas": 1,
+            "template": {
+              "metadata": {
+                "labels": {
+                  "trainer.kubeflow.org/trainjob-ancestor-step": "trainer"
+                }
+              },
+              "spec": {
+                "template": {
+                  "spec": {
+                    "containers": [
+                      {
+                        "image": "image-registry.openshift-image-registry.svc:5000/first-ai-project/l40s-router:v1",
+                        "name": "node",
+                        "volumeMounts": [
+                          {
+                            "name": "router-data",
+                            "mountPath": "/shared"
+                          }
+                        ],
+                        "env": [
+                          {
+                            "name": "WORKER_HOST",
+                            "valueFrom": {
+                              "fieldRef": {
+                                "fieldPath": "spec.nodeName"
+                              }
+                            }
+                          }
+                        ],
+                        "command": [
+                          "torchrun",
+                          "/opt/l40s/train.py"
+                        ]
+                      }
+                    ],
+                    "nodeSelector": {
+                      "nvidia.com/gpu.product": "NVIDIA-L40S"
+                    },
+                    "affinity": {
+                      "podAntiAffinity": {
+                        "requiredDuringSchedulingIgnoredDuringExecution": [
+                          {
+                            "labelSelector": {
+                              "matchLabels": {
+                                "demo": "l40s-router"
+                              }
+                            },
+                            "topologyKey": "kubernetes.io/hostname"
+                          }
+                        ]
+                      }
+                    },
+                    "volumes": [
+                      {
+                        "name": "router-data",
+                        "persistentVolumeClaim": {
+                          "claimName": "router-data"
+                        }
+                      }
+                    ]
+                  },
+                  "metadata": {
+                    "labels": {
+                      "demo": "l40s-router"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,123 +1,117 @@
 #!/usr/bin/env bash
 #
-# Kueue GPU Preemption & Re-admission Demo
+# Kueue GPU Borrowing & Reclaim Demo (3x NVIDIA L40S, 1 GPU per node)
 #
 # Demonstrates with batch/v1 Jobs (not bare pods) that Kueue can:
-#   1. Admit jobs using own quota
-#   2. Admit jobs using borrowed quota (cohort)
-#   3. Preempt a borrowed job when the lending queue needs its GPU back
-#   4. Automatically re-admit the preempted job when a GPU frees up
+#   1. Let a team borrow idle GPUs beyond its guaranteed quota (over-quota)
+#   2. Reclaim guaranteed GPUs for the owning team by preempting borrowers
+#   3. Hold back requests that exceed the team's quota while the cohort is full
+#   4. Re-admit suspended jobs automatically as GPUs free up
 #
-# Cluster setup (already in place):
-#   - 2 physical GPUs
-#   - team-a-cluster-queue: nominalQuota=1, borrowingLimit=1, lendingLimit=1
-#   - team-b-cluster-queue: nominalQuota=1, borrowingLimit=1, lendingLimit=1
-#   - Both in gpu-cohort, reclaimWithinCohort=Any
+# Cluster setup (infrastructure/kueue/):
+#   - team-a-cluster-queue: nominalQuota=2 GPU, borrowingLimit=1
+#   - team-b-cluster-queue: nominalQuota=1 GPU, borrowingLimit=2
+#   - Both in gpu-cohort, reclaimWithinCohort=Any, GPUs on gpu-flavor
+#   - No GPUs held by workloads outside Kueue
 #
 # Timeline:
-#   t=0s    Submit team-a-1 and team-a-2 (2 GPUs: 1 own + 1 borrowed)
-#   t=30s   Submit team-b-1 (triggers preemption of team-a-2's borrowed GPU)
-#           Kueue suspends team-a-2, admits team-b-1
-#   t~2m    team-b-1 finishes (90s), GPU frees up
-#           Kueue unsuspends team-a-2, new pod starts
-#   t~4m    All jobs complete
+#   Step 1  team-b submits 3 jobs -> all admitted (1 own + 2 borrowed)
+#   Step 2  team-a submits 3 jobs -> Kueue preempts (suspends) team-b's 2
+#           borrowed jobs; team-a runs 2 (its guarantee), team-a-3 stays
+#           pending (it would have to borrow team-b's only GPU)
+#   Step 3  as jobs finish, Kueue re-admits the suspended/pending jobs
+#
+# Every job uses the same template (team-a-job-1.yaml) with 1 GPU each.
+# The first run on a node pulls a large CUDA image and can take several minutes.
 #
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
+TRAIN_DURATION="${TRAIN_DURATION:-300}"
 
 header() { printf '\n\033[1;36m=== %s ===\033[0m\n' "$1"; }
 info()   { printf '\033[0;33m>>> %s\033[0m\n' "$1"; }
-status() {
-    printf '\n'
-    info "Workloads:"
-    oc get workloads.kueue.x-k8s.io -A \
-        -l demo=kueue-preemption \
-        --no-headers 2>/dev/null | column -t || true
 
-    printf '\n'
-    info "ClusterQueues:"
-    oc get clusterqueues -o custom-columns=\
-'NAME:.metadata.name,PENDING:.status.pendingWorkloads,ADMITTED:.status.admittedWorkloads,GPU_USED:.status.flavorsUsage[0].resources[2].total,GPU_BORROWED:.status.flavorsUsage[0].resources[2].borrowed' \
-        2>/dev/null || true
-
-    printf '\n'
-    info "Jobs:"
-    oc get jobs -n first-ai-project -l demo=kueue-preemption \
-        -o custom-columns='NAME:.metadata.name,SUSPENDED:.spec.suspend,COMPLETIONS:.status.conditions[0].type,AGE:.metadata.creationTimestamp' \
-        --no-headers 2>/dev/null || true
-    oc get jobs -n second-ai-project -l demo=kueue-preemption \
-        -o custom-columns='NAME:.metadata.name,SUSPENDED:.spec.suspend,COMPLETIONS:.status.conditions[0].type,AGE:.metadata.creationTimestamp' \
-        --no-headers 2>/dev/null || true
+# Render a job from the template: job <team a|b> <index>
+job() {
+    local team=$1 idx=$2 ns
+    if [[ $team == a ]]; then ns=first-ai-project; else ns=second-ai-project; fi
+    sed -e "s/team-a-1/team-$team-$idx/g" \
+        -e "s/team-a-local-queue/team-$team-local-queue/" \
+        -e "s/namespace: first-ai-project/namespace: $ns/" \
+        -e "s/team: a/team: $team/" \
+        -e "s/job-index: \"1\"/job-index: \"$idx\"/" \
+        -e "s/value: \"120\"/value: \"$TRAIN_DURATION\"/" \
+        "$DIR/team-a-job-1.yaml"
 }
 
-cleanup() {
-    header "Cleaning up previous demo jobs"
-    oc delete jobs -n first-ai-project -l demo=kueue-preemption --ignore-not-found 2>/dev/null
-    oc delete jobs -n second-ai-project -l demo=kueue-preemption --ignore-not-found 2>/dev/null
-    sleep 5
+status() {
+    printf '\n'
+    info "ClusterQueues (GPU):"
+    oc get clusterqueues -o custom-columns=\
+'NAME:.metadata.name,GPU_USED:.status.flavorsUsage[1].resources[0].total,GPU_BORROWED:.status.flavorsUsage[1].resources[0].borrowed,ADMITTED:.status.admittedWorkloads,PENDING:.status.pendingWorkloads'
+    printf '\n'
+    info "Jobs:"
+    oc get jobs -A -l demo=kueue-preemption \
+        -o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,SUSPENDED:.spec.suspend,ACTIVE:.status.active,SUCCEEDED:.status.succeeded'
+    printf '\n'
+    info "Workloads (why pending):"
+    oc get workloads -A \
+        -o custom-columns='JOB:.metadata.ownerReferences[0].name,ADMITTED:.status.conditions[?(@.type=="Admitted")].status,REASON:.status.conditions[?(@.type=="QuotaReserved")].message' \
+        | grep -E 'JOB|gpu-training' || true
+}
+
+wait_running() {
+    local ns=$1 want=$2 n
+    for _ in $(seq 1 60); do
+        n=$(oc get pods -n "$ns" -l demo=kueue-preemption --field-selector=status.phase=Running --no-headers 2>/dev/null | wc -l)
+        [[ $n -ge $want ]] && return 0
+        sleep 10
+    done
+    info "Timed out waiting for $want running pods in $ns (have $n)"
 }
 
 # ------------------------------------------------------------------
-cleanup
+header "Cleaning up previous demo jobs"
+oc delete jobs -n first-ai-project -l demo=kueue-preemption --ignore-not-found
+oc delete jobs -n second-ai-project -l demo=kueue-preemption --ignore-not-found
+sleep 5
 
-header "Step 1: Submit two team-a jobs (will use 1 own + 1 borrowed GPU)"
-oc apply -f "$DIR/team-a-job-1.yaml"
-oc apply -f "$DIR/team-a-job-2.yaml"
-
-info "Waiting 15s for Kueue to admit both team-a jobs..."
-sleep 15
+header "Step 1: team-b submits 3 GPU jobs (guaranteed 1, borrows 2 idle from team-a)"
+for i in 1 2 3; do job b "$i" | oc apply -f -; done
+info "Waiting for all 3 team-b pods to run (first image pull can take minutes)..."
+wait_running second-ai-project 3
 status
 
-header "Step 2: Submit team-b job (triggers reclaimWithinCohort preemption)"
-info "Team-b needs its own GPU back — Kueue will suspend team-a-2"
-oc apply -f "$DIR/team-b-job-1.yaml"
-
-info "Waiting 15s for preemption to take effect..."
-sleep 15
+header "Step 2: team-a submits 3 GPU jobs (guaranteed 2)"
+info "Kueue should reclaim team-a's 2 GPUs by suspending team-b's borrowed jobs"
+for i in 1 2 3; do job a "$i" | oc apply -f -; done
+sleep 30
 status
 
-header "Step 3: Watching for re-admission of team-a-2"
-info "Polling every 20s until team-a-2 is unsuspended and all jobs complete..."
-for i in $(seq 1 20); do
-    a2_suspended=$(oc get job gpu-training-team-a-2 -n first-ai-project -o jsonpath='{.spec.suspend}' 2>/dev/null || echo "unknown")
-    a1_done=$(oc get job gpu-training-team-a-1 -n first-ai-project -o jsonpath='{.status.succeeded}' 2>/dev/null || echo "0")
-    b1_done=$(oc get job gpu-training-team-b-1 -n second-ai-project -o jsonpath='{.status.succeeded}' 2>/dev/null || echo "0")
-    a2_done=$(oc get job gpu-training-team-a-2 -n first-ai-project -o jsonpath='{.status.succeeded}' 2>/dev/null || echo "0")
+info "Preemption events:"
+oc get events -n second-ai-project --field-selector reason=Preempted \
+    -o custom-columns='JOB:.involvedObject.name,MESSAGE:.message' 2>/dev/null || true
 
-    info "Poll $i — team-a-2 suspended=$a2_suspended | completed: a1=$a1_done b1=$b1_done a2=$a2_done"
-
-    if [[ "$a2_done" == "1" && "$a1_done" == "1" && "$b1_done" == "1" ]]; then
-        break
-    fi
-    sleep 20
+header "Step 3: Watching re-admission until all 6 jobs complete"
+for i in $(seq 1 60); do
+    done_count=$(oc get jobs -A -l demo=kueue-preemption -o jsonpath='{range .items[*]}{.status.succeeded}{"\n"}{end}' | grep -c '^1$' || true)
+    info "Poll $i — completed $done_count/6"
+    [[ $done_count -ge 6 ]] && break
+    sleep 30
 done
 
 header "Final state"
 status
 
-header "Job logs"
-info "team-a-1:"
-oc logs -n first-ai-project job/gpu-training-team-a-1 --tail=5 2>/dev/null || echo "(no logs yet)"
-printf '\n'
-info "team-a-2 (preempted then re-admitted):"
-oc logs -n first-ai-project job/gpu-training-team-a-2 --all-containers --prefix --tail=10 2>/dev/null || echo "(no logs yet)"
-printf '\n'
-info "team-b-1:"
-oc logs -n second-ai-project job/gpu-training-team-b-1 --tail=5 2>/dev/null || echo "(no logs yet)"
-
 header "Demo complete"
 echo "
 What happened:
-  1. team-a-1 admitted on own GPU quota          (nominalQuota)
-  2. team-a-2 admitted on borrowed GPU quota      (borrowingLimit from team-b)
-  3. team-b-1 submitted — Kueue reclaimed its GPU (reclaimWithinCohort)
-     → team-a-2 was SUSPENDED (not deleted)
-  4. When a GPU freed up, Kueue UNSUSPENDED team-a-2
-     → Job controller created a new pod
-     → Training ran to completion
-
-  Key difference from bare-pod integration:
-    Kueue suspends/unsuspends the Job rather than deleting the pod.
-    The Job controller handles pod recreation. No Argo retry needed.
+  1. team-b ran on all 3 GPUs: 1 guaranteed + 2 borrowed      (borrowingLimit)
+  2. team-a asked for 3 GPUs: Kueue reclaimed its 2 guaranteed (reclaimWithinCohort)
+     -> team-b's 2 borrowed jobs were SUSPENDED (not deleted)
+  3. team-a's 3rd job stayed pending: the only free GPU would be
+     team-b's guaranteed one, which same-priority work cannot take
+  4. As GPUs freed up, Kueue re-admitted suspended/pending jobs and
+     the Job controller recreated their pods
 "

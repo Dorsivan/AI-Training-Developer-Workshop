@@ -1,0 +1,12 @@
+ARG BASE
+FROM ${BASE}
+USER 0
+COPY requirements.txt /opt/l40s/requirements.txt
+# Pin torch to its installed distribution version. torch.__version__ can differ
+# from the pip metadata version (e.g. 2.13.0a0+git... vs 2.13.0) on RHOAI images.
+RUN python -c 'from importlib.metadata import version; print("torch==" + version("torch"))' > /tmp/torch-pin.txt && \
+    python -m pip install --no-cache-dir -c /tmp/torch-pin.txt -r /opt/l40s/requirements.txt && \
+    python -c 'import torch, peft; from transformers import Qwen2ForCausalLM; print(torch.__version__)'
+COPY examples.py train.py /opt/l40s/
+ENV HF_HOME=/tmp/hf HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+USER 1001

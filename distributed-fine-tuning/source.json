@@ -1,0 +1,58 @@
+{
+    "apiVersion": "trainer.kubeflow.org/v1alpha1",
+    "kind": "ClusterTrainingRuntime",
+    "metadata": {
+        "annotations": {
+            "platform.opendatahub.io/instance.generation": "1",
+            "platform.opendatahub.io/instance.name": "default-trainer",
+            "platform.opendatahub.io/instance.uid": "7a34c5fb-0222-4ec8-81e9-6feb63136784",
+            "platform.opendatahub.io/type": "platform",
+            "platform.opendatahub.io/version": "3.6.0"
+        },
+        "creationTimestamp": "2026-12-28T22:25:29Z",
+        "generation": 1,
+        "labels": {
+            "platform.opendatahub.io/part-of": "trainer",
+            "trainer.kubeflow.org/framework": "torch"
+        },
+        "name": "torch-distributed",
+        "resourceVersion": "3870240",
+        "uid": "9cee8b0e-a083-4c68-9efe-d8bb0fe72d78"
+    },
+    "spec": {
+        "mlPolicy": {
+            "numNodes": 1,
+            "torch": {}
+        },
+        "template": {
+            "spec": {
+                "replicatedJobs": [
+                    {
+                        "groupName": "default",
+                        "name": "node",
+                        "replicas": 1,
+                        "template": {
+                            "metadata": {
+                                "labels": {
+                                    "trainer.kubeflow.org/trainjob-ancestor-step": "trainer"
+                                }
+                            },
+                            "spec": {
+                                "template": {
+                                    "spec": {
+                                        "containers": [
+                                            {
+                                                "image": "registry.redhat.io/rhoai/odh-th-torch-cuda-py312-rhel9@sha256:35442cba06256062a87d4b18dc2029e38e653e2b597d0012e22c15f99c6e6dab",
+                                                "name": "node"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

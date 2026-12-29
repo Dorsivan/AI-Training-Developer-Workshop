@@ -1,0 +1,133 @@
+# Data science project that trains a model, stores it in MinIO and registers
+# it in workshop-registry. Applied with kustomize:
+#   oc apply -k infrastructure/model-registry/register-model/
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: model-registry-demo
+  labels:
+    opendatahub.io/dashboard: "true"
+  annotations:
+    openshift.io/display-name: Model registry demo
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: model-registrar
+  namespace: model-registry-demo
+---
+# The operator-generated role that lets callers through the registry's
+# kube-rbac-proxy (get on the workshop-registry service).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: model-registrar-workshop-registry
+  namespace: rhoai-model-registries
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: registry-user-workshop-registry
+subjects:
+  - kind: ServiceAccount
+    name: model-registrar
+    namespace: model-registry-demo
+---
+# The operator's NetworkPolicy only admits the OpenShift router (and a
+# dashboard pod) to the registry. Policies are additive, so this one also lets
+# pods in this project call the service directly on 8443.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: workshop-registry-allow-model-registry-demo
+  namespace: rhoai-model-registries
+spec:
+  podSelector:
+    matchLabels:
+      app: workshop-registry
+      component: model-registry
+      app.kubernetes.io/name: workshop-registry
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: model-registry-demo
+      ports:
+        - port: 8443
+          protocol: TCP
+---
+# S3 data connection for the in-cluster MinIO (infrastructure/minio). It
+# appears in the dashboard under the project's Connections, and its name is
+# recorded in the registry as the model's storage key, so "Deploy" in the
+# registry UI can pick it up. The credentials are MinIO's demo defaults.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: minio-models
+  namespace: model-registry-demo
+  labels:
+    opendatahub.io/dashboard: "true"
+  annotations:
+    opendatahub.io/connection-type-ref: s3
+    openshift.io/display-name: MinIO models
+type: Opaque
+stringData:
+  AWS_ACCESS_KEY_ID: minio
+  AWS_SECRET_ACCESS_KEY: minio123
+  AWS_S3_ENDPOINT: http://minio-api.minio.svc.cluster.local:9000
+  AWS_S3_BUCKET: models
+  AWS_DEFAULT_REGION: us-east-1
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: register-model
+  namespace: model-registry-demo
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      serviceAccountName: model-registrar
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: register
+          image: registry.access.redhat.com/ubi9/python-311:latest
+          command: [bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              pip install --quiet --no-cache-dir \
+                model-registry==0.3.18 boto3==1.40.61 \
+                scikit-learn==1.5.2 skl2onnx==1.21.0 onnx==1.24.0 packaging==25.0
+              python /opt/register/register_model.py
+          env:
+            - name: HOME
+              value: /tmp
+            - name: MODEL_NAME
+              value: breast-cancer-rf
+            - name: MODEL_VERSION
+              value: v1
+            - name: REGISTRY_URL
+              value: https://workshop-registry.rhoai-model-registries.svc
+            - name: REGISTRY_PORT
+              value: "8443"
+            - name: CONNECTION_NAME
+              value: minio-models
+          envFrom:
+            - secretRef:
+                name: minio-models
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: script
+              mountPath: /opt/register
+      volumes:
+        - name: script
+          configMap:
+            name: register-model-script

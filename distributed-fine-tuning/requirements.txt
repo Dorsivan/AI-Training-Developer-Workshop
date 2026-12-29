@@ -1,0 +1,4 @@
+# Matches the libraries shipped in the RHOAI 3.6 torch-distributed (CUDA) runtime image
+transformers==5.17.0
+peft==0.20.0
+accelerate==1.15.0

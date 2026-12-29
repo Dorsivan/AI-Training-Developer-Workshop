@@ -12,6 +12,9 @@ type: Opaque
 stringData:
   MINIO_ROOT_USER: minio
   MINIO_ROOT_PASSWORD: minio123
+  # Same credentials under the legacy names read by the pinned image below
+  MINIO_ACCESS_KEY: minio
+  MINIO_SECRET_KEY: minio123
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -43,20 +46,19 @@ spec:
     spec:
       containers:
         - name: minio
-          image: quay.io/minio/minio:latest
+          # quay.io/minio/minio and docker.io/minio/minio are no longer publicly
+          # pullable. This is the MinIO build OpenShift AI uses for its own
+          # dev object storage (S3 API only, no web console).
+          image: quay.io/opendatahub/minio:RELEASE.2019-08-14T20-37-41Z-license-compliance
           args:
             - server
             - /data
-            - --console-address
-            - ":9001"
           envFrom:
             - secretRef:
                 name: minio-credentials
           ports:
             - containerPort: 9000
               name: api
-            - containerPort: 9001
-              name: console
           volumeMounts:
             - name: data
               mountPath: /data
@@ -89,9 +91,6 @@ spec:
     - name: api
       port: 9000
       targetPort: 9000
-    - name: console
-      port: 9001
-      targetPort: 9001
 ---
 apiVersion: route.openshift.io/v1
 kind: Route
@@ -104,21 +103,6 @@ spec:
     name: minio-api
   port:
     targetPort: api
-  tls:
-    termination: edge
-    insecureEdgeTerminationPolicy: Redirect
----
-apiVersion: route.openshift.io/v1
-kind: Route
-metadata:
-  name: minio-console
-  namespace: minio
-spec:
-  to:
-    kind: Service
-    name: minio-api
-  port:
-    targetPort: console
   tls:
     termination: edge
     insecureEdgeTerminationPolicy: Redirect

@@ -1,3 +1,22 @@
+# Workshop project namespaces. kueue.openshift.io/managed=true is required for
+# the Red Hat build of Kueue to manage workloads in the namespace;
+# opendatahub.io/dashboard=true makes them visible as OpenShift AI projects.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: first-ai-project
+  labels:
+    kueue.openshift.io/managed: "true"
+    opendatahub.io/dashboard: "true"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: second-ai-project
+  labels:
+    kueue.openshift.io/managed: "true"
+    opendatahub.io/dashboard: "true"
+---
 apiVersion: kueue.x-k8s.io/v1beta2
 kind: LocalQueue
 metadata:

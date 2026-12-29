@@ -1,0 +1,37 @@
+# Pipeline server (DSPA) for first-ai-project, backed by the in-cluster MinIO
+# from infrastructure/minio/minio.yaml (bucket "mlpipeline" must exist).
+# For team-b, copy and replace first-ai-project with second-ai-project.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: dspa-minio
+  namespace: first-ai-project
+type: Opaque
+stringData:
+  AWS_ACCESS_KEY_ID: minio
+  AWS_SECRET_ACCESS_KEY: minio123
+---
+apiVersion: datasciencepipelinesapplications.opendatahub.io/v1
+kind: DataSciencePipelinesApplication
+metadata:
+  name: dspa
+  namespace: first-ai-project
+spec:
+  dspVersion: v2
+  apiServer:
+    enableSamplePipeline: false
+  database:
+    mariaDB:
+      deploy: true
+  objectStorage:
+    externalStorage:
+      host: minio-api.minio.svc.cluster.local
+      port: "9000"
+      scheme: http
+      secure: false
+      region: us-east-1
+      bucket: mlpipeline
+      s3CredentialsSecret:
+        secretName: dspa-minio
+        accessKey: AWS_ACCESS_KEY_ID
+        secretKey: AWS_SECRET_ACCESS_KEY

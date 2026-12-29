@@ -1,0 +1,22 @@
+# Example model registry instance. The operator provisions its own PostgreSQL
+# (generateDeployment), which is fine for a demo; use an external database for
+# anything that should last.
+#
+#   oc apply -f infrastructure/model-registry/01-model-registry.yaml
+#   oc get modelregistry workshop-registry -n rhoai-model-registries -w   # Available=True
+apiVersion: modelregistry.opendatahub.io/v1beta1
+kind: ModelRegistry
+metadata:
+  name: workshop-registry
+  namespace: rhoai-model-registries
+  annotations:
+    openshift.io/display-name: Workshop registry
+    openshift.io/description: Example registry for the AI training workshop
+spec:
+  rest: {}
+  # kube-rbac-proxy in front of the REST API. Callers send an OpenShift bearer
+  # token, and the route is exposed through the cluster ingress (HTTPS).
+  kubeRBACProxy:
+    serviceRoute: enabled
+  postgres:
+    generateDeployment: true
