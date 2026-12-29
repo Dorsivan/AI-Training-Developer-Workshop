@@ -76,6 +76,14 @@ metric names (`gpu_cache_usage_perc` → `kv_cache_usage_perc`, etc.).
 
 ## Notes
 
+- Grafana runs on the **infra nodes**. It used to run on a GPU worker that
+  also runs image builds, which keep that node's disk 99% busy at about 2 s
+  per write. That stalled Grafana's SQLite store: `/api/health` returned 503
+  or timed out, the liveness probe killed the pod, and restarts died in
+  alerting warm-up. On the infra nodes a cold start takes 15–35 s. The probes
+  also tolerate brief stalls now (a startup probe, 5 s timeouts), and SQLite
+  runs in WAL mode.
+
 - Grafana state (users, ad-hoc edits) is stored in an `emptyDir` and is lost
   when the pod restarts. The datasource and dashboard are re-provisioned from
   the ConfigMaps. Provisioned dashboards can't be saved from the UI; edit

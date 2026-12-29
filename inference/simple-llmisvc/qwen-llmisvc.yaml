@@ -1,0 +1,52 @@
+# Minimal LLMInferenceService (llm-d / KServe on OpenShift AI 3.x):
+# Qwen2.5-1.5B-Instruct served by vLLM on one NVIDIA L40S.
+#
+# Requires the inference gateway openshift-ingress/openshift-ai-inference
+# (see ../pd-disaggregation/gateway.yaml). The model is downloaded from
+# Hugging Face at startup by KServe's storage initializer (hf:// URI).
+#
+#   oc apply -f qwen-llmisvc.yaml
+#   oc wait llmisvc/qwen-1-5b -n llm-demo --for=condition=Ready --timeout=15m
+#   oc get llmisvc -n llm-demo          # URL column = OpenAI-compatible endpoint
+#
+# Note: this GPU is not managed by Kueue, so it is not counted in the
+# team-a / team-b GPU quotas.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: llm-demo
+  labels:
+    opendatahub.io/dashboard: "true"
+---
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: qwen-1-5b
+  namespace: llm-demo
+  annotations:
+    # Demo only: no bearer token needed. Remove for anything real.
+    security.opendatahub.io/enable-auth: "false"
+spec:
+  model:
+    uri: hf://Qwen/Qwen2.5-1.5B-Instruct
+    name: Qwen/Qwen2.5-1.5B-Instruct
+  replicas: 1
+  router:
+    gateway: {}
+    route: {}
+    scheduler: {}
+  template:
+    containers:
+      - name: main
+        env:
+          - name: VLLM_ADDITIONAL_ARGS
+            value: "--max-model-len=8192 --gpu-memory-utilization=0.90"
+        resources:
+          requests:
+            cpu: "2"
+            memory: 16Gi
+            nvidia.com/gpu: "1"
+          limits:
+            cpu: "4"
+            memory: 24Gi
+            nvidia.com/gpu: "1"

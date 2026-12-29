@@ -43,7 +43,7 @@ def main():
     torch.manual_seed(42)
     tokenizer = AutoTokenizer.from_pretrained(MODEL, local_files_only=True)
     base = AutoModelForCausalLM.from_pretrained(
-        MODEL, torch_dtype=torch.bfloat16, local_files_only=True
+        MODEL, dtype=torch.bfloat16, local_files_only=True
     ).to(device)
     model = get_peft_model(base, LoraConfig(
         r=16, lora_alpha=32, lora_dropout=0.0, task_type="CAUSAL_LM",
@@ -57,7 +57,7 @@ def main():
     def prompt(text):
         return tokenizer.apply_chat_template(
             [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}],
-            tokenize=True, add_generation_prompt=True
+            tokenize=True, add_generation_prompt=True, return_dict=False
         )
 
     @torch.inference_mode()

@@ -113,6 +113,16 @@ spec:
         app: grafana
     spec:
       serviceAccountName: grafana
+      # Run on the infra nodes with the rest of the monitoring stack. Grafana's
+      # SQLite DB lives on the node's disk, and GPU workers also run image
+      # builds that saturate theirs (~2s per write), which stalled
+      # /api/health and got the pod killed.
+      nodeSelector:
+        node-role.kubernetes.io/infra: ""
+      tolerations:
+        - key: node-role.kubernetes.io/infra
+          operator: Exists
+          effect: NoSchedule
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -144,15 +154,36 @@ spec:
                 secretKeyRef:
                   name: grafana-sa-token
                   key: token
+            # WAL lets readers (including the /api/health DB ping) proceed while
+            # a write is in progress, instead of stalling on SQLite locks.
+            - name: GF_DATABASE_WAL
+              value: "true"
+          # /api/health pings SQLite. The 1s probe default made short DB
+          # stalls look like a dead pod, and a kill during startup aborts
+          # alerting warm-up ("failed to initialize alerting"), which turned
+          # into a crash loop. Allow up to 5 min to start, then only restart
+          # after ~2 min of sustained failure.
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
           readinessProbe:
             httpGet:
               path: /api/health
               port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           livenessProbe:
             httpGet:
               path: /api/health
               port: http
-            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
           resources:
             requests:
               cpu: 100m

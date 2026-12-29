@@ -1,0 +1,10 @@
+# Turns on the AI Hub component (model registry operator) in the RHOAI
+# DataScienceCluster. Registry instances live in instancesNamespace.
+#
+#   oc patch datasciencecluster default-dsc --type merge \
+#     --patch-file infrastructure/model-registry/00-enable-aihub.yaml
+spec:
+  components:
+    aiHub:
+      managementState: Managed
+      instancesNamespace: rhoai-model-registries
