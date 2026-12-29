@@ -1,13 +1,12 @@
 """
 Example AI Pipeline for Red Hat OpenShift AI Pipelines.
 
-This pipeline demonstrates a typical ML workflow with external data connections:
-  1. Fetch an API key from a Vault URI data connection
-  2. Fetch dataset from a second URI data connection
-  3. Preprocess and split the data
-  4. Train a scikit-learn RandomForest model
-  5. Evaluate the model
-  6. Conditionally export the model if accuracy meets threshold
+This pipeline demonstrates a typical ML workflow with an external data connection:
+  1. Fetch the dataset from a URI data connection
+  2. Preprocess and split the data
+  3. Train a scikit-learn RandomForest model
+  4. Evaluate the model
+  5. Conditionally export the model if accuracy meets threshold
 
 Compile with:
     python pipeline.py
@@ -27,35 +26,6 @@ def apply_kueue_config(task, queue_name=KUEUE_LOCAL_QUEUE, priority_class=KUEUE_
     """Configure a pipeline task for Kueue scheduling and preemption."""
     kubernetes.add_pod_label(task, "kueue.x-k8s.io/queue-name", queue_name)
     kubernetes.add_pod_label(task, "kueue.x-k8s.io/priority-class", priority_class)
-
-
-@dsl.component(
-    base_image="registry.redhat.io/ubi9/python-311:latest",
-)
-def fetch_secret_from_vault(
-    vault_uri: str,
-    vault_token: str,
-    secret_key: str = "key",
-) -> str:
-    """Fetch a secret value from HashiCorp Vault via its KV v2 API."""
-    import json
-    import ssl
-    import urllib.request
-
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-
-    req = urllib.request.Request(vault_uri)
-    req.add_header("X-Vault-Token", vault_token)
-
-    with urllib.request.urlopen(req, context=ctx) as resp:
-        body = json.loads(resp.read())
-
-    value = body["data"]["data"][secret_key]
-    masked = value[:4] + "****" + value[-4:]
-    print(f"Retrieved secret '{secret_key}' from Vault: {masked}")
-    return value
 
 
 @dsl.component(
@@ -217,13 +187,10 @@ def export_model(
 @dsl.pipeline(
     name="Iris Classifier Training Pipeline",
     description=(
-        "Fetch an API key from Vault, fetch data from a URI connection, "
-        "train, evaluate, and conditionally export an Iris classifier on OpenShift AI."
+        "Fetch data from a URI connection, train, evaluate, and conditionally export an Iris classifier on OpenShift AI."
     ),
 )
 def iris_training_pipeline(
-    vault_uri: str = "https://vault-vault.apps.ocp.lgvzs.sandbox180.opentlc.com/v1/secret/data/apikey",
-    vault_token: str = "",
     data_uri: str = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv",
     label_column: str = "species",
     test_size: float = 0.2,
@@ -231,12 +198,6 @@ def iris_training_pipeline(
     max_depth: int = 5,
     accuracy_threshold: float = 0.90,
 ):
-    vault_task = fetch_secret_from_vault(
-        vault_uri=vault_uri,
-        vault_token=vault_token,
-    )
-    apply_kueue_config(vault_task)
-
     fetch_task = fetch_data_from_uri(data_uri=data_uri)
     apply_kueue_config(fetch_task)
 
@@ -245,7 +206,6 @@ def iris_training_pipeline(
         label_column=label_column,
         test_size=test_size,
     )
-    preprocess_task.after(vault_task)
     apply_kueue_config(preprocess_task)
 
     train_task = train_model(
